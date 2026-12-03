@@ -143,6 +143,7 @@ html {
 }
 
 body {
+  color-scheme: dark;
   font-family: var(--font-sans);
   background-color: var(--bg);
   color: var(--text);
@@ -175,6 +176,7 @@ a {
 
 button, input, textarea, select {
   font-family: var(--font-sans);
+  color-scheme: dark;
 }
 
 button {

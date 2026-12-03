@@ -3,11 +3,14 @@ export const DEMO_STATE_KEY = 'fuzora_demo_profile';
 
 export const API_BASE = window.FUZORA_API_BASE ?? 'https://ru.fuzora.mttnk.me:38443';
 
-export function getToken() {
-  const stored = localStorage.getItem(TOKEN_KEY);
-  if (stored) return stored;
+// One-time extraction: runs on first getToken() call to handle OAuth redirect
+// tokens from URL before any localStorage check.
+let _urlTokenExtracted = false;
 
-  // Extract token from URL query params (OAuth callback redirect)
+function _extractUrlToken() {
+  if (_urlTokenExtracted) return;
+  _urlTokenExtracted = true;
+
   const params = new URLSearchParams(window.location.search);
   const urlToken = params.get('token');
   if (urlToken) {
@@ -18,7 +21,30 @@ export function getToken() {
       history.replaceState(null, '', cleanUrl);
     }
   }
-  return urlToken || '';
+}
+
+export function getToken() {
+  // Extract URL token BEFORE checking localStorage — this ensures that on
+  // the very first page load after an OAuth redirect (e.g. /profile?token=xxx),
+  // the token is saved to localStorage synchronously, before any header or
+  // auth-state check runs.
+  _extractUrlToken();
+
+  const stored = localStorage.getItem(TOKEN_KEY);
+  if (stored) return stored;
+
+  // Legacy fallback: if _extractUrlToken was bypassed, try again here.
+  const params = new URLSearchParams(window.location.search);
+  const urlToken = params.get('token');
+  if (urlToken) {
+    localStorage.setItem(TOKEN_KEY, urlToken);
+    const cleanUrl = window.location.pathname + window.location.hash;
+    if (window.location.search) {
+      history.replaceState(null, '', cleanUrl);
+    }
+    return urlToken;
+  }
+  return '';
 }
 
 export function setToken(token) {

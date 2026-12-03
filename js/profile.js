@@ -23,16 +23,10 @@ export function initProfilePage() {
   const params = new URLSearchParams(window.location.search);
   const urlToken = params.get('token');
   if (urlToken) {
-    const existingToken = localStorage.getItem(TOKEN_KEY);
-    // If token already in localStorage, the URL token is stale — just clean the URL
-    if (existingToken) {
-      window.history.replaceState({}, '', window.location.pathname);
-    } else {
-      // New token from OAuth redirect — store it, then clean URL
-      setToken(urlToken);
-      syncHeaderAuthButton();
-      window.history.replaceState({}, '', window.location.pathname);
-    }
+    // Token was already extracted by getToken() → _extractUrlToken() in api.js,
+    // so localStorage is already populated. Just clean the URL and sync the header.
+    window.history.replaceState({}, '', window.location.pathname);
+    syncHeaderAuthButton();
   }
   if (params.get('error') === 'discord_already_linked') showToast('Этот аккаунт Discord уже привязан к другому профилю');
   if (params.get('discord_linked') === '1') showToast('Discord успешно привязан!');

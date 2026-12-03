@@ -50,6 +50,7 @@ export function syncHeaderAuthButton() {
   if (!btn) return;
   const label = btn.querySelector('.header-auth-label');
   const tok = getToken();
+  console.log('[fuzora:auth] syncHeaderAuthButton: token from getToken():', !!tok, 'length:', tok?.length, 'localStorage:', localStorage.getItem(TOKEN_KEY)?.substring(0, 20) + '...');
   if (tok) {
     btn.href = '/profile';
     btn.dataset.route = '/profile';

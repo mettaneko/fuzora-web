@@ -13,12 +13,19 @@ function _extractUrlToken() {
 
   const params = new URLSearchParams(window.location.search);
   const urlToken = params.get('token');
+  console.log('[fuzora:auth] _extractUrlToken called, URL:', window.location.href, 'token found:', !!urlToken);
   if (urlToken) {
-    localStorage.setItem(TOKEN_KEY, urlToken);
+    try {
+      localStorage.setItem(TOKEN_KEY, urlToken);
+      console.log('[fuzora:auth] Token saved to localStorage, length:', urlToken.length);
+    } catch (e) {
+      console.error('[fuzora:auth] Failed to save token to localStorage:', e);
+    }
     // Clean the URL: remove ?token=xxx so reload doesn't re-trigger
     const cleanUrl = window.location.pathname + window.location.hash;
     if (window.location.search) {
       history.replaceState(null, '', cleanUrl);
+      console.log('[fuzora:auth] URL cleaned to:', cleanUrl);
     }
   }
 }

@@ -37,8 +37,9 @@ export function initProfilePage() {
   if (params.get('telegram_linked') === '1') showToast('Telegram успешно привязан!');
 
   const viewedPlayer = (params.get('player') || params.get('user') || '').trim();
+  const viewedUniqueId = (params.get('uniqueId') || params.get('unique_id') || '').trim();
   const myNick = (localStorage.getItem('fuzora_my_nick') || '').trim();
-  const isPublicView = Boolean(viewedPlayer && viewedPlayer.toLowerCase() !== myNick.toLowerCase());
+  const isPublicView = Boolean((viewedPlayer || viewedUniqueId) && viewedPlayer.toLowerCase() !== myNick.toLowerCase());
   let state = createDefaultState();
   let activeCollection = 'mettaneko';
   let headerCardApi = { syncTabSlider: () => {} };
@@ -89,12 +90,18 @@ export function initProfilePage() {
         }
       }
 
+      const publicHidden = Boolean(state.isPublicView);
       const isPrivateView = Boolean(state.isPublicView && state.isPrivate);
+      const isNotFoundView = Boolean(state.isPublicView && state.notFound);
+      const isAnyPublicView = publicHidden || isNotFoundView;
 
       const onlineEl = document.getElementById('profileOnlineStatus');
       if (onlineEl) {
         onlineEl.classList.remove('is-server', 'is-site', 'is-offline', 'profile-meta-blurred');
-        if (isPrivateView) {
+        if (isNotFoundView) {
+          onlineEl.classList.add('is-offline');
+          onlineEl.innerHTML = '<span class="profile-online-dot"></span>Не в сети';
+        } else if (isPrivateView) {
           onlineEl.classList.add('is-offline', 'profile-meta-blurred');
           onlineEl.innerHTML = '<span class="profile-online-dot"></span>Скрыто';
         } else {
@@ -247,16 +254,27 @@ export function initProfilePage() {
           }
         }
       }
+
+      const notFoundOverlay = document.getElementById('profileNotFoundOverlay');
+      if (notFoundOverlay) {
+        notFoundOverlay.hidden = !isNotFoundView;
+      }
+
+      const showcaseCard = document.getElementById('profileShowcaseCard');
+      if (showcaseCard) {
+        showcaseCard.hidden = isNotFoundView;
+      }
+
       const tabsWrap = document.getElementById('profileSectionTabs')?.closest('.pill-tabs-wrap');
-      if (tabsWrap) tabsWrap.hidden = publicHidden || isPrivateView;
+      if (tabsWrap) tabsWrap.hidden = isNotFoundView || isPrivateView;
       const gridEl = document.querySelector('.profile-grid');
-      if (gridEl) gridEl.hidden = isPrivateView;
+      if (gridEl) gridEl.hidden = isNotFoundView || isPrivateView;
       const actionsEl = document.querySelector('.profile-banner-actions');
-      if (actionsEl) actionsEl.hidden = publicHidden;
+      if (actionsEl) actionsEl.hidden = isNotFoundView;
       const pill2fa = document.getElementById('profile2faPill');
-      if (pill2fa) pill2fa.hidden = publicHidden;
+      if (pill2fa) pill2fa.hidden = isNotFoundView;
       const pillApi = document.getElementById('profileApiPill');
-      if (pillApi) pillApi.hidden = publicHidden;
+      if (pillApi) pillApi.hidden = isNotFoundView;
 
       const appearancePanel = document.querySelector('[data-profile-panel="appearance"]');
       const appearanceSubTabsWrap = document.getElementById('appearanceSubTabsWrap');
@@ -267,7 +285,7 @@ export function initProfilePage() {
       const securityPanel = document.querySelector('[data-profile-panel="security"]');
       const adminPanel = document.querySelector('[data-profile-panel="admin"]');
 
-      if (publicHidden) {
+      if (isAnyPublicView) {
         if (appearancePanel) appearancePanel.hidden = false;
         if (appearanceSubTabsWrap) appearanceSubTabsWrap.hidden = true;
         if (colorsSubPanel) colorsSubPanel.hidden = false;
@@ -289,14 +307,14 @@ export function initProfilePage() {
       ];
       editOnlySelectors.forEach((sel) => {
         const elNode = document.querySelector(sel);
-        if (elNode) elNode.hidden = publicHidden;
+        if (elNode) elNode.hidden = isAnyPublicView;
       });
       ['#siteAccentEditorRow', '#roleColorEditorRow'].forEach((sel) => {
         const sectionCard = document.querySelector(sel)?.closest('.color-section-card');
-        if (sectionCard) sectionCard.hidden = publicHidden;
+        if (sectionCard) sectionCard.hidden = isAnyPublicView;
       });
       const publicStyleBox = document.getElementById('publicStyleBox');
-      if (publicStyleBox) publicStyleBox.hidden = !publicHidden;
+      if (publicStyleBox) publicStyleBox.hidden = !isAnyPublicView;
 
       const adminTabBtn = document.getElementById('adminTabBtn');
       if (adminTabBtn) {
@@ -361,13 +379,28 @@ export function initProfilePage() {
   });
 
   (async () => {
-    console.log('[fuzora:auth] initProfilePage async: isPublicView=', isPublicView, 'viewedPlayer=', viewedPlayer);
+    console.log('[fuzora:auth] initProfilePage async: isPublicView=', isPublicView, 'viewedPlayer=', viewedPlayer, 'viewedUniqueId=', viewedUniqueId);
     if (isPublicView) {
       try {
-        const data = await apiRequest(`/api/profile/public?nickname=${encodeURIComponent(viewedPlayer)}`);
+        const urlParams = viewedUniqueId
+          ? `uniqueId=${encodeURIComponent(viewedUniqueId)}`
+          : `nickname=${encodeURIComponent(viewedPlayer)}`;
+        const data = await apiRequest(`/api/profile/public?${urlParams}`);
         state = { ...state, ...data, demo: false, isPublicView: true };
-      } catch {
-        state = { ...state, nickname: viewedPlayer, notFound: true, demo: false, isPublicView: true };
+        // Update URL to use uniqueId for stability
+        if (data.uniqueId) {
+          const newUrl = `${window.location.pathname}?uniqueId=${data.uniqueId}`;
+          if (window.location.search !== newUrl.substring(newUrl.indexOf('?'))) {
+            window.history.replaceState({}, '', newUrl);
+          }
+        }
+      } catch (err) {
+        // Check for player_not_found error
+        if (err.message === 'player_not_found' || err.status === 404) {
+          state = { ...state, notFound: true, demo: false, isPublicView: true };
+        } else {
+          state = { ...state, nickname: viewedPlayer || viewedUniqueId, notFound: true, demo: false, isPublicView: true };
+        }
       }
       ctx.render();
       return;

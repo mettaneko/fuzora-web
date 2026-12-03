@@ -119,6 +119,15 @@
           <p class="profile-private-desc">Игрок скрыл свой профиль от просмотра другими пользователями.</p>
         </div>
 
+        <div class="profile-notfound-overlay" id="profileNotFoundOverlay" hidden>
+          <div class="profile-notfound-icon-wrap" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h2 class="profile-notfound-title">Игрок не зарегистрирован</h2>
+          <p class="profile-notfound-desc">Этот игрок ещё не привязал свой игровой ник к сайту. Профиль откроется автоматически после первого входа на сервер с привязанным аккаунтом.</p>
+          <a href="/auth" class="profile-btn profile-btn--primary" style="margin-top:1rem;text-decoration:none;">Зарегистрироваться</a>
+        </div>
+
         <div class="profile-card profile-card--wide" id="linkNickCard" hidden style="border-color:rgba(227,232,253,0.35);">
           <div class="profile-card-head">
             <div>

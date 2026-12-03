@@ -205,7 +205,10 @@ export function initSkins(ctx) {
       if (!file) return;
       try {
         const { skinDataUrl, headDataUrl } = await extractSkinHeadDataUrl(file);
-        openSkinConfirm({ skin: file.name, fileName: file.name, skinDataUrl, skinHeadUrl: headDataUrl });
+        // Use a valid nickname format for the skin field so the backend
+        // doesn't try to validate it as a Mojang nick or URL.
+        const skinFallback = file.name.replace(/[^A-Za-z0-9_]/g, '').slice(0, 16) || 'custom';
+        openSkinConfirm({ skin: skinFallback, fileName: file.name, skinDataUrl, skinHeadUrl: headDataUrl });
       } catch (err) {
         showToast(`Ошибка: ${err.message}`);
       }

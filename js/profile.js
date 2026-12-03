@@ -127,15 +127,15 @@ export function initProfilePage() {
         } else if (state.firstJoinAt) {
           firstJoinEl.textContent = new Date(state.firstJoinAt).toLocaleDateString('ru-RU');
         } else if (!state.isPublicView) {
-          firstJoinEl.innerHTML = `<button type="button" class="profile-ip-copy-btn" id="profileCopyIpBtn" title="Скопировать IP-сервера"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>fuzora.mttnk.me</span></button>`;
+          firstJoinEl.innerHTML = `<button type="button" class="profile-ip-copy-btn" id="profileCopyIpBtn" title="Скопировать IP-сервера"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>fzr.mttnk.me</span></button>`;
           const copyBtn = document.getElementById('profileCopyIpBtn');
           if (copyBtn) {
             copyBtn.addEventListener('click', async () => {
               try {
-                await navigator.clipboard.writeText('fuzora.mttnk.me');
+                await navigator.clipboard.writeText('fzr.mttnk.me');
                 showToast('IP скопирован!');
               } catch {
-                showToast('IP: fuzora.mttnk.me');
+                showToast('IP: fzr.mttnk.me');
               }
             });
           }

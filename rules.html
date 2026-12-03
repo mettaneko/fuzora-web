@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuzora | Правила Сервера</title>
+  <meta name="description" content="Правила сервера Fuzora.">
+  <meta name="keywords" content="правила, сервер, minecraft, майнкрафт, Fuzora">
+  <link rel="shortcut icon" href="/assets/fuzora.ico" type="image/x-icon">
+  <meta property="og:title" content="Fuzora | Правила Сервера">
+  <meta property="og:description" content="Правила сервера Fuzora.">
+  <meta property="og:image" content="assets/fuzora.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <span>Меню</span>
+      </button>
+
+      <a href="/" class="header-brand" data-pjax data-route="/" aria-label="Fuzora — На главную">
+        <img src="/assets/optimized/fuzora.webp" alt="Логотип Fuzora" class="brand-logo-img" width="34" height="34">
+        <span class="brand-name">
+          Fuzora
+          <span class="beta-badge">βeta</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" id="headerNav" aria-label="Основная навигация">
+        <div class="nav-slider" id="navSlider" aria-hidden="true"></div>
+        <a href="/" class="nav-link" data-pjax data-route="/">Главная</a>
+        <a href="/rules" class="nav-link is-active" data-pjax data-route="/rules">Правила</a>
+        <a href="/wiki" class="nav-link" data-pjax data-route="/wiki">Вики</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="nav-search-btn" id="globalSearchBtn" aria-label="Поиск по сайту">
+          <img src="/assets/icons/search.png" alt="" class="i8 i8--invert-light" width="15" height="15">
+          <span class="nav-search-label">Поиск..</span>
+        </button>
+        <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="Telegram канал">
+          <img src="/assets/icons/telegram.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        </a>
+        <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="Discord сервер">
+          <img src="/assets/icons/discord.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        </a>
+        <a href="/auth" class="header-auth-btn" data-pjax data-route="/auth" aria-label="Войти">
+          <img src="/assets/icons/login.png" alt="" class="i8 i8--invert-dark" width="16" height="16">
+          <span class="header-auth-label">Войти</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="/" data-pjax data-route="/">Главная</a>
+    <a href="/rules" class="is-active" data-pjax data-route="/rules">Правила</a>
+    <a href="/wiki" data-pjax data-route="/wiki">Вики</a>
+    <a href="/auth" data-pjax data-route="/auth">Авторизация</a>
+    <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer">Telegram канал</a>
+    <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer">Discord сервер</a>
+  </div>
+
+  <main id="pjax-root">
+    <div class="docs-shell rules-theme">
+      <aside class="docs-sidebar" aria-label="Разделы правил">
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-title">Правила</div>
+          <a href="#section-general">1. Общие правила</a>
+          <a href="#section-chat">2. Правила общения</a>
+          <a href="#section-respect">3. Правила игры</a>
+        </div>
+        <div class="docs-sidebar-group">
+          <div class="docs-sidebar-title">Навигация</div>
+          <a href="/wiki" data-pjax data-route="/wiki">Вики сервера</a>
+          <a href="/" data-pjax data-route="/">На главную</a>
+        </div>
+      </aside>
+
+      <article class="docs-article" id="upper">
+        <h1 class="docs-page-title">Правила Fuzora</h1>
+        <p class="docs-lead">Соблюдение правил помогает сохранять честную и дружелюбную атмосферу для всех участников сервера.</p>
+
+        <div class="callout">
+          <div class="callout-title">Быстрый поиск по странице</div>
+          <p>Вы можете использовать встроенный поиск браузера, чтобы найти нужный пункт:</p>
+          <ul>
+            <li>Windows / Linux: <kbd>Ctrl</kbd> + <kbd>F</kbd></li>
+            <li>macOS: <kbd>Cmd</kbd> + <kbd>F</kbd></li>
+            <li>Мобильные: Меню браузера → Поиск</li>
+          </ul>
+        </div>
+
+        <section class="docs-section" id="section-general">
+          <h2 class="docs-section-title">1. Общие правила</h2>
+          <div class="rule-list">
+            <div class="rule-card">
+              <span class="rule-num">1.1</span>
+              Играть можно с модификациями, которые <strong>не дают преимущества</strong> над другими. По всем вопросам о легальности интересующего мода обращайтесь к <a href="/wiki#moderator-contact" data-pjax data-route="/wiki">модераторам</a>.
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">1.2</span>
+              Ответственность всегда несет владелец аккаунта, независимо от того, кто совершал действия под данным аккаунтом.
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">1.3</span>
+              Правила могут изменяться ежедневно, но с уведомлением участников проекта.
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">1.4</span>
+              Запрещено:
+              <ul class="rule-sublist">
+                <li>Использовать в никнейме нецензурные выражения, оскорбления, а также выражения, нарушающие правила серверов Fuzora.</li>
+                <li>Намеренное использование никнейма, схожего с никнеймом другого игрока, с целью выдачи себя за другое лицо.</li>
+                <li>Продажа и покупка товаров, услуг за <strong>неигровой контент</strong> (за денежные средства, криптовалюту и прочее).</li>
+                <li>Действия, направленные на <strong>возбуждение ненависти</strong> либо <strong>вражды</strong>, а также на <strong>унижение достоинства</strong> человека либо группы лиц.</li>
+                <li><strong>Доксинг</strong> (поиск и опубликование персональной или конфиденциальной информации о человеке без его согласия).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="section-chat">
+          <h2 class="docs-section-title">2. Правила общения</h2>
+          <div class="rule-list">
+            <div class="rule-card">
+              <span class="rule-num">2.1</span>
+              Запрещены оскорбления, унижения, угрозы, клевета и любая форма дискриминации в адрес других игроков или членов администрации. Общение должно быть культурным и уважительным.
+              <div><span class="rule-punishment">Наказание: мут/бан от 1 часа до перманента</span></div>
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">2.2</span>
+              Запрет на спам и флуд: многократное повторение одинаковых сообщений, бессмысленные сообщения, злоупотребление <strong>CAPS LOCK</strong>, а также публикация нежелательной рекламы в чате запрещены.
+              <div><span class="rule-punishment">Наказание: мут от 30 минут до 1 дня</span></div>
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">2.3</span>
+              Всё общение с <strong>модераторами</strong> происходит только в текстовом виде.
+            </div>
+          </div>
+        </section>
+
+        <section class="docs-section" id="section-respect">
+          <h2 class="docs-section-title">3. Правила игры на сервере</h2>
+          <div class="rule-list">
+            <div class="rule-card">
+              <span class="rule-num">3.1</span>
+              Запрет на использование читов и эксплойтов: использование любых сторонних программ, читов, макросов или эксплойтов, дающих несправедливое преимущество перед другими игроками, строго запрещено.
+              <div><span class="rule-punishment">Наказание: перманентная блокировка аккаунта</span></div>
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">3.2</span>
+              Запрет на грифинг и вандализм: разрушение построек, кража ресурсов, блокировка проходов и другие действия, направленные на нанесение ущерба чужой собственности или игровому процессу без согласия владельца, запрещены. Это касается как личных, так и общественных зон.
+              <div><span class="rule-punishment">Наказание: бан от 3 дней до перманента</span></div>
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">3.3</span>
+              Ситуации, в которых игрок строит постройки на уже занятой территории, разбираются отдельно каждая, так как вина может лежать на том, кто недостаточно хорошо отметил территорию, или на том, кто в упор не заметил отметок.
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">3.4</span>
+              Если занятая вами территория достаточно большая, а вы не сделали на ней ничего и не появляетесь на сервере несколько недель (никого не предупредив), ваша территория может быть признана никому не принадлежащей (перед этим вас скорее всего спросят в нашем <strong>Discord-сервере</strong>).
+            </div>
+            <div class="rule-card">
+              <span class="rule-num">3.5</span>
+              Дюп на сервере запрещён. Исключением является яйцо дракона, потому что не влияет на геймплей и используется как косметический предмет, и <a href="https://ru.minecraft.wiki/w/Руководство:Самодвижущиеся_аппараты_на_блоках_слизи" target="_blank" rel="noopener noreferrer">гуси</a>, которые дюпают динамит.
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/assets/optimized/fuzora.webp" alt="Fuzora" class="footer-logo-img" width="26" height="26">
+          <span>Fuzora является частью сети серверов <a href="https://mettaneko.ru" target="_blank" rel="noopener noreferrer" style="color:var(--pastel-ice);font-weight:600">mettaneko</a></span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fuzora. Все права защищены.</span>
+        <div class="footer-links">
+          <a href="/" data-pjax data-route="/">Главная</a>
+          <a href="/rules" data-pjax data-route="/rules">Правила</a>
+          <a href="/wiki" data-pjax data-route="/wiki">Вики</a>
+          <a href="/auth" data-pjax data-route="/auth">Войти</a>
+          <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

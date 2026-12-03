@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mettaneko:item/music_disc_looping_the_rooms"
+  }
+}

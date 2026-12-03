@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuzora | Профиль</title>
+  <meta name="description" content="Профиль игрока Fuzora: смена цвета ника, бейджики, скин и привязка Telegram/Discord.">
+  <link rel="shortcut icon" href="/assets/fuzora.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <span>Меню</span>
+      </button>
+
+      <a href="/" class="header-brand" data-pjax data-route="/" aria-label="Fuzora — На главную">
+        <img src="/assets/optimized/fuzora.webp" alt="Логотип Fuzora" class="brand-logo-img" width="34" height="34">
+        <span class="brand-name">
+          Fuzora
+          <span class="beta-badge">βeta</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" id="headerNav" aria-label="Основная навигация">
+        <div class="nav-slider" id="navSlider" aria-hidden="true"></div>
+        <a href="/" class="nav-link" data-pjax data-route="/">Главная</a>
+        <a href="/rules" class="nav-link" data-pjax data-route="/rules">Правила</a>
+        <a href="/wiki" class="nav-link" data-pjax data-route="/wiki">Вики</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="nav-search-btn" id="globalSearchBtn" aria-label="Поиск по сайту">
+          <img src="/assets/icons/search.png" alt="" class="i8 i8--invert-light" width="15" height="15">
+          <span class="nav-search-label">Поиск..</span>
+        </button>
+        <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="Telegram канал">
+          <img src="/assets/icons/telegram.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        </a>
+        <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="Discord сервер">
+          <img src="/assets/icons/discord.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        </a>
+        <a href="/auth" class="header-auth-btn" data-pjax data-route="/auth" aria-label="Войти">
+          <img src="/assets/icons/login.png" alt="" class="i8 i8--invert-dark" width="16" height="16">
+          <span class="header-auth-label">Войти</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="/" data-pjax data-route="/">Главная</a>
+    <a href="/rules" data-pjax data-route="/rules">Правила</a>
+    <a href="/wiki" data-pjax data-route="/wiki">Вики</a>
+    <a href="/profile" class="is-active" data-pjax data-route="/profile">Профиль</a>
+    <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer">Telegram канал</a>
+    <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer">Discord сервер</a>
+  </div>
+
+  <main id="pjax-root">
+    <section class="profile-section">
+      <div class="profile-shell" id="profileApp">
+        <div class="showcase-card profile-showcase" id="profileShowcaseCard">
+          <div class="showcase-info">
+            <div class="profile-identity">
+              <div class="profile-avatar-wrap">
+                <img src="https://mc-heads.net/avatar/Steve/96" alt="Скин игрока" class="profile-avatar-img" id="profileAvatarImg" width="76" height="76">
+              </div>
+              <div class="profile-meta">
+                <div class="profile-nick-preview">
+                  <span class="profile-badge-chip is-empty" id="profileBadgeChip"></span>
+                  <span class="profile-nick-text" id="profileNickText">Player</span>
+                </div>
+                <div class="profile-online-wrap">
+                  <span id="profileOnlineStatus" class="profile-online-status is-offline"><span class="profile-online-dot"></span>Не в сети</span>
+                  <span class="profile-social-badges" aria-label="Привязанные аккаунты">
+                    <a class="profile-social-badge" id="badgeStatusDiscord" title="Discord не привязан" style="opacity:0.4;pointer-events:none;">
+                      <img src="/assets/icons/discord.png" alt="Discord" class="i8 i8--invert-light" width="15" height="15">
+                    </a>
+                    <a class="profile-social-badge" id="badgeStatusTelegram" title="Telegram не привязан" style="opacity:0.4;pointer-events:none;">
+                      <img src="/assets/icons/telegram.png" alt="Telegram" class="i8 i8--invert-light" width="15" height="15">
+                    </a>
+                  </span>
+                </div>
+                <div class="profile-status-row">
+                  <span class="profile-pill profile-pill--ok" id="profileApiPill">Синхронизировано</span>
+                  <span class="profile-pill" id="profile2faPill">2FA: <span class="profile-2fa-on">Вкл</span></span>
+                </div>
+                <div class="profile-dates" id="profileDates">
+                  <span>Регистрация: <strong id="profileRegisteredAt">—</strong></span>
+                  <span>Первый вход: <strong id="profileFirstJoinAt">Не заходил</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-banner-actions">
+              <button type="button" class="profile-btn" id="profileRefreshBtn">Обновить</button>
+              <button type="button" class="profile-btn profile-btn--danger" id="profileLogoutBtn">Выйти</button>
+            </div>
+          </div>
+
+          <div class="showcase-media">
+            <div class="showcase-media-frame profile-showcase-media">
+              <canvas id="profileBannerSkinCanvas" width="220" height="220"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-private-overlay" id="profilePrivateOverlay" hidden>
+          <div class="profile-private-icon-wrap" aria-hidden="true">
+            <img src="/assets/icons/lock.png" alt="" class="i8 i8--invert-light" width="32" height="32">
+          </div>
+          <h2 class="profile-private-title">Приватный профиль</h2>
+          <p class="profile-private-desc">Игрок скрыл свой профиль от просмотра другими пользователями.</p>
+        </div>
+
+        <div class="profile-card profile-card--wide" id="linkNickCard" hidden style="border-color:rgba(227,232,253,0.35);">
+          <div class="profile-card-head">
+            <div>
+              <h2 class="profile-card-title" style="color:var(--pastel-ice);">Привяжите игровой ник</h2>
+              <p class="profile-card-sub">Укажите ваш ник в Minecraft (3-16 символов), чтобы мы пускали вас на сервер и применяли ваш цвет и бейджик.</p>
+            </div>
+          </div>
+          <form class="profile-form-row" id="linkNickForm">
+            <input type="text" class="profile-input" id="linkNickInput" placeholder="Ваш игровой ник (например, mettaneko)" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required>
+            <button type="submit" class="profile-btn profile-btn--primary">Привязать ник</button>
+          </form>
+        </div>
+
+        <div class="profile-card profile-card--wide" id="pending2faCard" hidden style="border-color:rgba(253,243,227,0.35);">
+          <div class="profile-card-head">
+            <div>
+              <h2 class="profile-card-title" style="color:var(--pastel-warn);">Запрос на вход в игру (2FA)</h2>
+              <p class="profile-card-sub" id="pending2faDesc">Кто-то пытается зайти под вашим ником с нового IP.</p>
+            </div>
+            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+              <button type="button" class="profile-btn" id="allow2faBtn" style="background:var(--pastel-mint);color:#010101;border-color:transparent;">Разрешить вход</button>
+              <button type="button" class="profile-btn" id="deny2faBtn" style="background:var(--pastel-rose);color:#010101;border-color:transparent;">Отклонить</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pill-tabs-wrap profile-tabs-wrap">
+          <div class="pill-tabs" id="profileSectionTabs" role="tablist" aria-label="Настройки профиля">
+            <div class="pill-slider" id="profileSectionSlider" aria-hidden="true"></div>
+            <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-profile-tab="appearance">
+              <img src="/assets/icons/globe.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Внешний вид
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-profile-tab="account">
+              <img src="/assets/icons/login.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Аккаунт
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-profile-tab="security">
+              <img src="/assets/icons/shield.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Безопасность
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-profile-tab="admin" id="adminTabBtn" hidden>
+              <img src="/assets/icons/library.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Админка
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+
+          <div class="profile-card profile-card--wide" data-profile-panel="appearance">
+            <div class="pill-tabs-wrap profile-subtabs-wrap" id="appearanceSubTabsWrap" style="margin-bottom:1rem;">
+              <div class="pill-tabs" id="appearanceSubTabs" role="tablist" aria-label="Разделы внешнего вида">
+                <div class="pill-slider" id="appearanceSubSlider" aria-hidden="true"></div>
+                <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-appearance-tab="colors">Цвета</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-appearance-tab="badges">Бейджики</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-appearance-tab="skin">Скин</button>
+              </div>
+            </div>
+
+            <div class="appearance-subpanel" data-appearance-panel="colors">
+              <div class="profile-card-head">
+                <div>
+                  <h2 class="profile-card-title">Цвета и оформление</h2>
+                  <p class="profile-card-sub">Настройте цвет ника, акцент сайта и цвет своей роли на одном экране.</p>
+                </div>
+                <div class="deck-switch-pills" id="colorModeSwitch" role="tablist" aria-label="Режим цвета">
+                  <button type="button" class="deck-switch-btn is-active" role="tab" aria-selected="true" data-color-mode="solid">Обычный</button>
+                  <button type="button" class="deck-switch-btn" role="tab" aria-selected="false" data-color-mode="gradient">Градиент</button>
+                </div>
+              </div>
+
+              <div class="color-sections-stack">
+                <div class="color-section-card">
+                  <div class="profile-subblock-head">
+                    <span class="profile-subblock-title">Цвет ника</span>
+                  </div>
+                  <div class="color-swatches" id="colorSwatches"></div>
+
+                  <div class="color-pickers-row" id="nickColorPickersRow">
+                    <div class="color-input-box">
+                      <label for="colorPrimaryPicker">Цвет 1</label>
+                      <input type="color" id="colorPrimaryPicker" value="#e3e8fd">
+                      <input type="text" id="colorPrimaryHex" value="#e3e8fd" maxlength="7" aria-label="HEX цвет 1">
+                    </div>
+                    <div class="color-input-box" id="colorSecondaryBox" hidden>
+                      <label for="colorSecondaryPicker">Цвет 2</label>
+                      <input type="color" id="colorSecondaryPicker" value="#b277ff">
+                      <input type="text" id="colorSecondaryHex" value="#b277ff" maxlength="7" aria-label="HEX цвет 2">
+                    </div>
+                  </div>
+
+                  <div class="mc-chat-preview">
+                    <span class="mc-chat-label">Предпросмотр в игре</span>
+                    <div class="mc-chat-line">
+                      <span id="chatPreviewBadge"></span>
+                      <span class="mc-chat-nick-wrap"><span id="chatPreviewNick">Player</span><span style="color:#a3a3a3">: Привет, Fuzora!</span></span>
+                    </div>
+                  </div>
+
+                  <div id="saveColorBtnWrap">
+                    <button type="button" class="profile-btn profile-btn--primary" id="saveColorBtn">Сохранить цвет</button>
+                  </div>
+                </div>
+
+                <div class="color-section-card">
+                  <div class="profile-subblock-head">
+                    <span class="profile-subblock-title">Акцент сайта</span>
+                  </div>
+                  <div class="color-pickers-row" id="siteAccentEditorRow" style="flex-wrap:wrap;">
+                    <div class="color-input-box">
+                      <label for="siteAccentPicker">Акцент сайта</label>
+                      <input type="color" id="siteAccentPicker" value="#e3e8fd">
+                      <input type="text" id="siteAccentHex" value="#e3e8fd" maxlength="7" aria-label="HEX акцент сайта">
+                    </div>
+                    <div class="accent-presets" id="accentPresets" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="accent-preset-dot" data-accent-preset="#e3e8fd" title="Ледяной (по умолчанию)" style="width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:#e3e8fd;cursor:pointer;"></button>
+                      <button type="button" class="accent-preset-dot" data-accent-preset="#a5f3fc" title="Голубой" style="width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:#a5f3fc;cursor:pointer;"></button>
+                      <button type="button" class="accent-preset-dot" data-accent-preset="#a7f3d0" title="Мятный" style="width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:#a7f3d0;cursor:pointer;"></button>
+                      <button type="button" class="accent-preset-dot" data-accent-preset="#fde68a" title="Янтарный" style="width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:#fde68a;cursor:pointer;"></button>
+                      <button type="button" class="accent-preset-dot" data-accent-preset="#fbcfe8" title="Розовый" style="width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:#fbcfe8;cursor:pointer;"></button>
+                      <button type="button" class="accent-preset-dot" data-accent-preset="#ddd6fe" title="Лавандовый" style="width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:#ddd6fe;cursor:pointer;"></button>
+                    </div>
+                    <button type="button" class="profile-btn profile-btn--primary" id="saveSiteAccentBtn" style="align-self:center;">Сохранить акцент</button>
+                    <button type="button" class="profile-btn" id="resetSiteAccentBtn" style="align-self:center;">Сбросить</button>
+                  </div>
+                </div>
+
+                <div class="color-section-card">
+                  <div class="profile-subblock-head">
+                    <span class="profile-subblock-title">Цвет роли</span>
+                  </div>
+                  <div class="color-pickers-row" id="roleColorEditorRow">
+                    <div class="color-input-box">
+                      <label for="roleColorPicker">Цвет роли</label>
+                      <input type="color" id="roleColorPicker" value="#e3e8fd">
+                      <input type="text" id="roleColorHex" value="#e3e8fd" maxlength="7" aria-label="HEX цвет роли">
+                    </div>
+                    <button type="button" class="profile-btn profile-btn--primary" id="saveRoleColorBtn">Сохранить цвет роли</button>
+                  </div>
+                </div>
+              </div>
+              <div id="publicStyleBox"></div>
+            </div>
+
+            <div class="appearance-subpanel" data-appearance-panel="badges" hidden>
+              <div class="profile-card-head">
+                <div>
+                  <h2 class="profile-card-title">Бейджики</h2>
+                  <p class="profile-card-sub">Значок рядом с вашим ником в табе и чате.</p>
+                </div>
+              </div>
+
+              <div class="pill-tabs-wrap profile-subtabs-wrap">
+                <div class="pill-tabs" id="badgeCollectionTabs" role="tablist" aria-label="Коллекции бейджиков">
+                  <div class="pill-slider" id="badgeCollectionSlider" aria-hidden="true"></div>
+                  <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-badge-collection="mettaneko">Коллекция: mettaneko</button>
+                  <button type="button" class="pill-tab" role="tab" aria-selected="false" data-badge-collection="standard">Коллекция: Стандартные</button>
+                </div>
+              </div>
+
+              <div class="badges-grid" id="badgesGrid"></div>
+
+              <div class="color-pickers-row" id="badgeColorEditorRow" style="margin-top:0.5rem;">
+                <div class="color-input-box">
+                  <label for="badgeColorPicker">Цвет бейджа</label>
+                  <input type="color" id="badgeColorPicker" value="#e3e8fd">
+                  <input type="text" id="badgeColorHex" value="#e3e8fd" maxlength="7" aria-label="HEX цвет бейджа">
+                </div>
+                <button type="button" class="profile-btn profile-btn--primary" id="saveBadgeColorBtn">Сохранить цвет бейджа</button>
+              </div>
+            </div>
+
+            <div class="appearance-subpanel" data-appearance-panel="skin" hidden>
+              <div class="profile-card-head">
+                <div>
+                  <h2 class="profile-card-title">Скин персонажа</h2>
+                  <p class="profile-card-sub">Загрузите PNG-файл (64×64 или 64×32) или укажите ник лицензии / ссылку для SkinsRestorer.</p>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
+                <div style="width:180px;height:240px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid var(--border);overflow:hidden;">
+                  <canvas id="skin3dCanvas" width="180" height="240" style="cursor:grab;display:block;"></canvas>
+                </div>
+                <div style="flex:1;min-width:240px;">
+                  <div class="profile-subblock-head" style="margin-bottom:0.5rem;">
+                    <span class="profile-subblock-title">Установить скин</span>
+                    <span class="profile-note-muted" id="skinModeNote">PNG 64×64 / 64×32 или ник лицензии</span>
+                  </div>
+                  <div class="deck-switch-pills profile-skin-model-switch" id="skinModelSwitch" role="tablist" aria-label="Модель скина">
+                    <button type="button" class="deck-switch-btn is-active" role="tab" aria-selected="true" id="skinModelClassicBtn" data-skin-model="classic">Classic (Steve)</button>
+                    <button type="button" class="deck-switch-btn" role="tab" aria-selected="false" id="skinModelSlimBtn" data-skin-model="slim">Slim (Alex)</button>
+                  </div>
+                  <form class="profile-form-row" id="skinForm">
+                    <input type="file" id="skinFileInput" accept="image/png" hidden>
+                    <label for="skinFileInput" class="profile-btn" role="button" tabindex="0">Загрузить PNG</label>
+                    <input type="text" class="profile-input" id="skinInput" placeholder="Ник лицензии или ссылка https://... на PNG">
+                    <button type="submit" class="profile-btn profile-btn--primary" id="saveSkinBtn">Установить скин</button>
+                  </form>
+                  <div id="skinConfirmPanel" hidden style="margin-top:14px;padding:14px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                    <div>
+                      <div style="font-weight:600;margin-bottom:4px;">Подтвердите установку скина</div>
+                      <div class="profile-note-muted" id="skinConfirmDesc">Модель: Classic</div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button type="button" class="profile-btn profile-btn--primary" id="confirmSkinBtn">Подтвердить установку</button>
+                      <button type="button" class="profile-btn" id="cancelSkinBtn">Отмена</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card profile-card--wide" data-profile-panel="account" hidden>
+            <div class="profile-card-head">
+              <div>
+                <h2 class="profile-card-title">Аккаунт</h2>
+                <p class="profile-card-sub">Смена игрового ника и история ваших прошлых никнеймов.</p>
+              </div>
+            </div>
+
+            <div class="profile-subblock">
+              <div class="profile-subblock-head">
+                <span class="profile-subblock-title">Смена игрового ника</span>
+                <span class="profile-note-muted" id="nickCooldownNote">Без ограничений по времени</span>
+              </div>
+              <form class="profile-form-row" id="changeNickForm">
+                <input type="text" class="profile-input" id="changeNickInput" placeholder="Новый ник (3-16 символов: A-Z, 0-9, _)" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required>
+                <button type="submit" class="profile-btn profile-btn--primary" id="changeNickBtn">Сменить ник</button>
+              </form>
+            </div>
+
+            <div class="profile-subblock profile-nick-history-card" id="profileNickHistoryWrap" hidden style="margin-top:0.9rem;">
+              <div class="profile-subblock-head" style="margin-bottom:0.5rem;">
+                <span class="profile-subblock-title">История прошлых никнеймов</span>
+                <div style="display:inline-flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+                  <span id="profileNickHistoryHiddenNote" hidden style="font-size:0.75rem;color:var(--text-muted,rgba(255,255,255,0.58));">Скрыто от других игроков</span>
+                  <button type="button" class="profile-btn profile-btn--danger profile-btn--xs" id="profileClearNickHistoryBtn">Очистить историю</button>
+                </div>
+              </div>
+              <div class="profile-nick-history-tags" id="profileNickHistoryTags"></div>
+            </div>
+          </div>
+
+          <div class="profile-card profile-card--wide" data-profile-panel="security" hidden>
+            <div class="profile-card-head">
+              <div>
+                <h2 class="profile-card-title">Безопасность и приватность</h2>
+                <p class="profile-card-sub">Управление видимостью профиля, 2FA-защитой и привязанными аккаунтами.</p>
+              </div>
+            </div>
+
+            <div class="pill-tabs-wrap profile-subtabs-wrap" id="securitySubTabsWrap" style="margin-bottom:1rem;">
+              <div class="pill-tabs" id="securitySubTabs" role="tablist" aria-label="Разделы безопасности">
+                <div class="pill-slider" id="securitySubSlider" aria-hidden="true"></div>
+                <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-security-tab="privacy">Приватность</button>
+                <button type="button" class="pill-tab" role="tab" aria-selected="false" data-security-tab="security">Безопасность</button>
+              </div>
+            </div>
+
+            <div class="security-subpanel" data-security-panel="privacy">
+              <div class="profile-security-section">
+                <div class="profile-toggle-row">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Закрытый профиль</span>
+                    <span class="profile-toggle-desc">Скрыть данные вашего профиля от других игроков. Профиль останется доступен в поиске, но его содержимое будет скрыто.</span>
+                  </div>
+                  <button type="button" class="profile-btn" id="togglePrivacyBtn">Открыт</button>
+                </div>
+
+                <div class="profile-toggle-row" id="hideNickHistoryRow">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Скрывать прошлые никнеймы</span>
+                    <span class="profile-toggle-desc">Скрыть историю ваших прошлых никнеймов от других игроков и исключить из поиска по старым никам.</span>
+                  </div>
+                  <button type="button" class="profile-btn" id="toggleHideNickHistoryBtn">Показывать</button>
+                </div>
+
+                <div class="profile-toggle-row" id="hideDiscordRow">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Скрывать Discord</span>
+                    <span class="profile-toggle-desc">Скрыть привязанный Discord (иконку, тег и ID) от других игроков в профиле и поиске.</span>
+                  </div>
+                  <button type="button" class="profile-btn" id="toggleHideDiscordBtn">Показывать</button>
+                </div>
+
+                <div class="profile-toggle-row" id="hideTelegramRow">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Скрывать Telegram</span>
+                    <span class="profile-toggle-desc">Скрыть привязанный Telegram (иконку и тег) от других игроков в профиле и поиске.</span>
+                  </div>
+                  <button type="button" class="profile-btn" id="toggleHideTelegramBtn">Показывать</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="security-subpanel" data-security-panel="security" hidden>
+              <div class="profile-security-section">
+                <div class="profile-toggle-row">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Подтверждение входа в игру (2FA)</span>
+                    <span class="profile-toggle-desc">При входе на сервер с нового IP потребуется подтверждение, чтобы никто не зашёл под вашим ником.</span>
+                  </div>
+                  <button type="button" class="profile-btn" id="toggle2faBtn">Включено</button>
+                </div>
+
+                <div class="profile-toggle-row" id="preferred2faRow">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Канал подтверждения 2FA</span>
+                    <span class="profile-toggle-desc" id="preferred2faDesc">Выберите, куда отправлять запросы подтверждения входа.</span>
+                  </div>
+                  <div class="profile-toggle-actions" id="preferred2faGroup" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                    <button type="button" class="profile-btn" data-2fa-method="telegram">Telegram</button>
+                    <button type="button" class="profile-btn" data-2fa-method="discord">Discord</button>
+                    <button type="button" class="profile-btn" data-2fa-method="site">Сайт</button>
+                  </div>
+                </div>
+
+                <div class="profile-toggle-row" id="loginNotifyRow">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Каналы уведомлений о входах</span>
+                    <span class="profile-toggle-desc" id="loginNotifyDesc">Можно выбрать несколько каналов одновременно: Telegram, Discord и сайт.</span>
+                  </div>
+                  <div class="profile-toggle-actions" id="loginNotifyChannels" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                    <button type="button" class="profile-btn" data-notify-channel="telegram">Telegram</button>
+                    <button type="button" class="profile-btn" data-notify-channel="discord">Discord</button>
+                    <button type="button" class="profile-btn" data-notify-channel="site">Сайт</button>
+                  </div>
+                </div>
+
+                <div class="profile-toggle-row" id="discordLinkRow">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Привязка Discord</span>
+                    <span class="profile-toggle-desc" id="discordLinkDesc">Свяжите Discord-аккаунт с вашим профилем, чтобы отображать значок и тег Discord в карточке игрока.</span>
+                  </div>
+                  <div class="profile-toggle-actions">
+                    <a href="#" class="profile-btn profile-btn--primary" id="linkDiscordBtn" style="text-decoration:none;">Привязать Discord</a>
+                    <button type="button" class="profile-btn profile-btn--danger" id="unlinkDiscordBtn" hidden>Отвязать Discord</button>
+                  </div>
+                </div>
+
+                <div class="profile-toggle-row" id="telegramLinkRow">
+                  <div class="profile-toggle-info">
+                    <span class="profile-toggle-title">Привязка Telegram</span>
+                    <span class="profile-toggle-desc" id="telegramLinkDesc">Привяжите Telegram для быстрого входа на сайт и отображения статуса в профиле.</span>
+                  </div>
+                  <div class="profile-toggle-actions">
+                    <a href="#" class="profile-btn profile-btn--primary" id="linkTelegramBtn" style="text-decoration:none;">Привязать Telegram</a>
+                    <button type="button" class="profile-btn profile-btn--danger" id="unlinkTelegramBtn" hidden>Отвязать Telegram</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="profile-card profile-card--wide" data-profile-panel="admin" hidden>
+            <div class="profile-card-head">
+              <div>
+                <h2 class="profile-card-title">Админ-панель</h2>
+                <p class="profile-card-sub">Выдача и снятие любых бейджиков игрокам (включая коллекцию mettaneko и секретные).</p>
+              </div>
+            </div>
+            <form class="profile-form-row" id="adminBadgeForm" style="flex-wrap:wrap;margin-bottom:0.75rem;">
+              <input type="text" class="profile-input" id="adminTargetNick" placeholder="Ник игрока" maxlength="16" required style="min-width:160px;">
+              <select class="profile-input" id="adminBadgeSelect" style="min-width:180px;"></select>
+              <button type="button" class="profile-btn profile-btn--primary" id="adminGiveBadgeBtn">Выдать</button>
+              <button type="button" class="profile-btn profile-btn--danger" id="adminTakeBadgeBtn">Забрать</button>
+            </form>
+            <div class="profile-subblock" style="margin-bottom:1rem;">
+              <div class="profile-subblock-head" style="margin-bottom:0.5rem;">
+                <span class="profile-subblock-title">Массовая выдача / коллекции</span>
+              </div>
+              <div class="profile-form-row" style="flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+                <button type="button" class="profile-btn profile-btn--ghost" id="adminGiveBaseBtn">Выдать базовый набор</button>
+                <button type="button" class="profile-btn profile-btn--ghost" id="adminGiveMtnBtn">Выдать mettaneko</button>
+                <button type="button" class="profile-btn profile-btn--ghost" id="adminGiveAllBtn">Выдать всю коллекцию</button>
+              </div>
+              <div id="adminBadgeCheckboxes" style="display:flex;flex-wrap:wrap;gap:0.5rem 0.9rem;margin-bottom:0.75rem;"></div>
+              <div class="profile-form-row" style="flex-wrap:wrap;gap:0.5rem;">
+                <button type="button" class="profile-btn profile-btn--primary" id="adminGiveSelectedBtn">Выдать выбранные</button>
+                <button type="button" class="profile-btn profile-btn--danger" id="adminTakeSelectedBtn">Забрать выбранные</button>
+              </div>
+            </div>
+
+            <div class="profile-subblock" style="margin-bottom:1rem;">
+              <div class="profile-subblock-head">
+                <span class="profile-subblock-title">Роль игрока (сайт + LuckPerms)</span>
+              </div>
+              <div class="profile-form-row" style="flex-wrap:wrap;">
+                <select class="profile-input" id="adminRoleSelect" style="min-width:180px;">
+                  <option value="Игрок">Игрок (default)</option>
+                  <option value="Саппорт">Саппорт (support)</option>
+                  <option value="Модератор">Модератор (moderator)</option>
+                  <option value="Владелец">Владелец (owner)</option>
+                </select>
+                <div class="color-input-box" style="padding:0.25rem 0.5rem;">
+                  <label for="adminRoleColor">Цвет</label>
+                  <input type="color" id="adminRoleColor" value="#e3e8fd">
+                </div>
+                <button type="button" class="profile-btn profile-btn--primary" id="adminSetRoleBtn">Назначить роль</button>
+              </div>
+            </div>
+
+            <div class="profile-subblock" style="margin-bottom:1rem;">
+              <div class="profile-subblock-head">
+                <span class="profile-subblock-title">Привязки игрока (по ID)</span>
+              </div>
+              <div class="profile-form-row" style="flex-wrap:wrap;margin-bottom:0.5rem;">
+                <input type="text" class="profile-input" id="adminDiscordIdInput" placeholder="Discord ID (числовой, пусто — отвязать)" style="min-width:220px;">
+                <button type="button" class="profile-btn profile-btn--primary" id="adminSetDiscordIdBtn">Привязать / изменить Discord ID</button>
+              </div>
+              <div class="profile-form-row" style="flex-wrap:wrap;">
+                <input type="text" class="profile-input" id="adminTelegramIdInput" placeholder="Telegram ID (числовой, пусто — отвязать)" style="min-width:220px;">
+                <button type="button" class="profile-btn profile-btn--primary" id="adminSetTelegramIdBtn">Привязать / изменить Telegram ID</button>
+              </div>
+            </div>
+
+            <div class="profile-subblock">
+              <div class="profile-subblock-head">
+                <span class="profile-subblock-title">Модерация (RCON)</span>
+              </div>
+              <div class="profile-form-row" style="flex-wrap:wrap;">
+                <input type="text" class="profile-input" id="adminModReason" placeholder="Причина (для кика/бана)" style="min-width:200px;">
+                <button type="button" class="profile-btn" id="adminKickBtn">Кикнуть</button>
+                <button type="button" class="profile-btn profile-btn--danger" id="adminBanBtn">Забанить</button>
+                <button type="button" class="profile-btn" id="adminUnbanBtn">Разбанить</button>
+              </div>
+            </div>
+
+            <div class="profile-subblock" style="margin-top:1rem;">
+              <div class="profile-subblock-head" style="flex-wrap:wrap;gap:0.5rem;">
+                <span class="profile-subblock-title">База данных игроков (db.json)</span>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+                  <button type="button" class="profile-btn" id="adminDbRefreshBtn">Обновить</button>
+                  <button type="button" class="profile-btn" id="adminDbDownloadBtn">Скачать резервную копию db.json</button>
+                  <button type="button" class="profile-btn profile-btn--primary" id="adminDbEditJsonBtn">Редактировать JSON</button>
+                </div>
+              </div>
+              <div class="profile-form-row" style="margin-bottom:0.75rem;">
+                <input type="text" class="profile-input" id="adminDbSearch" placeholder="Поиск по нику, роли, Discord или Telegram...">
+              </div>
+              <div class="admin-db-table-wrap">
+                <table class="admin-db-table" id="adminDbTable">
+                  <thead>
+                    <tr>
+                      <th>Ник</th>
+                      <th>Роль</th>
+                      <th>Discord</th>
+                      <th>Telegram</th>
+                      <th>2FA</th>
+                      <th>Регистрация</th>
+                      <th>Действия</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminDbTbody">
+                    <tr><td colspan="7" style="text-align:center;opacity:0.7;">Загрузка...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div id="adminDbJsonEditorWrap" hidden style="margin-top:1rem;">
+                <textarea id="adminDbJsonTextarea" class="profile-input" rows="12" style="width:100%;font-family:monospace;font-size:12px;resize:vertical;" spellcheck="false"></textarea>
+                <div style="display:flex;gap:0.5rem;margin-top:0.5rem;justify-content:flex-end;">
+                  <button type="button" class="profile-btn" id="adminDbJsonCancelBtn">Отмена</button>
+                  <button type="button" class="profile-btn profile-btn--primary" id="adminDbJsonSaveBtn">Сохранить JSON</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-toast" id="profileToast" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/assets/optimized/fuzora.webp" alt="Fuzora" class="footer-logo-img" width="26" height="26">
+          <span>Fuzora является частью сети серверов <a href="https://mettaneko.ru" target="_blank" rel="noopener noreferrer" style="color:var(--pastel-ice);font-weight:600">mettaneko</a></span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fuzora. Все права защищены.</span>
+        <div class="footer-links">
+          <a href="/" data-pjax data-route="/">Главная</a>
+          <a href="/rules" data-pjax data-route="/rules">Правила</a>
+          <a href="/wiki" data-pjax data-route="/wiki">Вики</a>
+          <a href="/auth" data-pjax data-route="/auth">Войти</a>
+          <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/skinview3d@3.4.1/bundles/skinview3d.bundle.js"></script>
+  <script type="module" src="/js/profile.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

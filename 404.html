@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fuzora</title>
+  <style>body{margin:0;background:#010101;color:#fff;font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:16px}</style>
+  <script>
+    (function(){
+      var p=location.pathname+location.search;
+      if(p && p!=='/' && p!=='/404.html'){
+        location.replace('/'+p.replace(/^\//,''));
+      } else {
+        location.replace('/');
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>

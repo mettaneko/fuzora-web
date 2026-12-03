@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "mettaneko:item/music_disc_girl_hell_1999"
+  }
+}

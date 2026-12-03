@@ -1,0 +1,24 @@
+{
+  "pack": {
+    "pack_format": 46,
+    "supported_formats": {
+      "min_inclusive": 46,
+      "max_inclusive": 999
+    },
+    "min_format": [1],
+    "max_format": [999],
+    "description": [
+      {
+        "text": "cold.",
+        "color": "#9EC6FF"
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "text": "by @mettaneko",
+        "color": "#9EB9FF"
+      }
+    ]
+  }
+}

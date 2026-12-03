@@ -1,0 +1,68 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "mettaneko:item/wooden_prothesis",
+		"particle": "mettaneko:item/wooden_prothesis"
+	},
+	"elements": [
+		{
+			"name": "first",
+			"from": [7, 5, 7],
+			"to": [8.5, 11, 9],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7.75, 8, 8]},
+			"faces": {
+				"north": {"uv": [11, 9, 11.75, 12], "texture": "#0"},
+				"east": {"uv": [11, 9, 10, 12], "texture": "#0"},
+				"south": {"uv": [12.75, 9, 13.5, 12], "texture": "#0"},
+				"west": {"uv": [12.75, 9, 11.75, 12], "texture": "#0"},
+				"up": {"uv": [11.75, 8, 11, 9], "texture": "#0"},
+				"down": {"uv": [12.5, 8, 11.75, 9], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [90, 0, 0],
+			"translation": [0.75, -2, 5.5],
+			"scale": [3.31836, 2.23438, 2.29102]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [90, 0, 0],
+			"translation": [-0.75, -2, 5.5],
+			"scale": [3.31836, 2.23438, 2.29102]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, -90, 0],
+			"translation": [0, -7.25, -3.5]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 90, 0],
+			"translation": [0, -7.25, -3.5]
+		},
+		"ground": {
+			"rotation": [90, 0, 0],
+			"scale": [2, 2, 2]
+		},
+		"gui": {
+			"rotation": [54.33, 51.36, -34.72],
+			"translation": [0.5, 0, 0],
+			"scale": [1.8, 1.8, 1.8]
+		},
+		"fixed": {
+			"scale": [2, 2, 2]
+		},
+		"on_shelf": {
+			"scale": [2, 2, 2]
+		}
+	},
+	"groups": [
+		{
+			"name": "arm",
+			"origin": [6, 2, 7],
+			"scope": 0,
+			"color": 0,
+			"children": [0]
+		}
+	]
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuzora | Твой Vanilla++ Сервер!</title>
+  <meta name="description" content="Выживание на Fuzora без приватов и лишних плагинов, но с новыми предметами, крафтами и мобами.">
+  <meta name="keywords" content="приватный сервер minecraft майнкрафт vanilla++ датапак Fuzora mettaneko">
+  <link rel="shortcut icon" href="/assets/fuzora.ico" type="image/x-icon">
+  <meta property="og:title" content="Fuzora | Твой Vanilla++ Сервер!">
+  <meta property="og:description" content="Выживание на Fuzora без приватов и лишних плагинов, но с новыми предметами, крафтами и мобами.">
+  <meta property="og:image" content="assets/fuzora.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <span>Меню</span>
+      </button>
+
+      <a href="/" class="header-brand" data-pjax data-route="/" aria-label="Fuzora — На главную">
+        <img src="/assets/optimized/fuzora.webp" alt="Логотип Fuzora" class="brand-logo-img" width="34" height="34">
+        <span class="brand-name">
+          Fuzora
+          <span class="beta-badge">βeta</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" id="headerNav" aria-label="Основная навигация">
+        <div class="nav-slider" id="navSlider" aria-hidden="true"></div>
+        <a href="/" class="nav-link is-active" data-pjax data-route="/">Главная</a>
+        <a href="/rules" class="nav-link" data-pjax data-route="/rules">Правила</a>
+        <a href="/wiki" class="nav-link" data-pjax data-route="/wiki">Вики</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="nav-search-btn" id="globalSearchBtn" aria-label="Поиск по сайту">
+          <img src="/assets/icons/search.png" alt="" class="i8 i8--invert-light" width="15" height="15">
+          <span class="nav-search-label">Поиск..</span>
+        </button>
+        <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="Telegram канал">
+          <img src="/assets/icons/telegram.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        </a>
+        <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer" class="nav-icon-link" aria-label="Discord сервер">
+          <img src="/assets/icons/discord.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        </a>
+        <a href="/auth" class="header-auth-btn" data-pjax data-route="/auth" aria-label="Войти">
+          <img src="/assets/icons/login.png" alt="" class="i8 i8--invert-dark" width="16" height="16">
+          <span class="header-auth-label">Войти</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="/" class="is-active" data-pjax data-route="/">Главная</a>
+    <a href="/rules" data-pjax data-route="/rules">Правила</a>
+    <a href="/wiki" data-pjax data-route="/wiki">Вики</a>
+    <a href="/auth" data-pjax data-route="/auth">Авторизация</a>
+    <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer">Telegram канал</a>
+    <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer">Discord сервер</a>
+  </div>
+
+  <main id="pjax-root">
+    <section class="hero-section" id="home">
+      <div class="container-wide">
+        <div class="hero-bento">
+          <video muted loop playsinline disablePictureInPicture preload="none" poster="/assets/optimized/world-night.webp" src="/assets/mewr2k_web.mp4" class="hero-bg-video" id="heroBgVideo"></video>
+          <div class="hero-bg-scrim" aria-hidden="true"></div>
+
+          <div class="hero-left">
+            <div class="hero-version-pill">
+              <span>Версия 26.3 · Пиратский</span>
+            </div>
+
+            <h1 class="hero-title" id="heroTitle">Прогрессирующий Vanilla++ Сервер</h1>
+            <p class="hero-subtitle" id="heroDesc">
+              Сервер без приватов, доната и лишних плагинов, но с авторскими Vanilla++ механиками.
+              <span class="dots">Скоро новый сезон</span>
+            </p>
+
+            <div class="hero-actions">
+              <a href="/auth" class="btn btn-hero-outline" id="heroPrimaryCta" data-pjax data-route="/auth">
+                Начать играть
+              </a>
+              <a href="/wiki" class="btn btn-hero-glass" data-pjax data-route="/wiki">Википедия</a>
+            </div>
+          </div>
+
+          <div class="hero-deck" id="heroDeck">
+            <div class="hero-deck-controls">
+              <div class="deck-switch-pills" role="tablist" aria-label="Карточки прогресса">
+                <button type="button" class="deck-switch-btn is-active" role="tab" aria-selected="true" data-deck-switch="0">Фазы</button>
+                <button type="button" class="deck-switch-btn" role="tab" aria-selected="false" data-deck-switch="1">История Сезонов</button>
+              </div>
+              <span class="deck-pause-hint" id="deckStatusHint">Наведите на этап</span>
+            </div>
+
+            <div class="hero-deck-stage">
+              <aside class="tracker-card is-active" data-deck-card="0" aria-label="Фазы разработки Fuzora">
+                <div>
+                  <div class="tracker-header">
+                    <span class="tracker-title">Фазы Fuzora</span>
+                    <span class="tracker-counter" id="phaseCounter">1 из 4</span>
+                  </div>
+
+                  <div class="tracker-stepper" id="phaseStepper" role="tablist" aria-label="Этапы разработки">
+                    <button type="button" class="tracker-node is-reached is-selected" role="tab" aria-selected="true" data-step="0">1</button>
+                    <button type="button" class="tracker-segment" data-segment="0" tabindex="-1" aria-hidden="true"><span class="tracker-segment-fill"></span></button>
+                    <button type="button" class="tracker-node" role="tab" aria-selected="false" data-step="1">2</button>
+                    <button type="button" class="tracker-segment" data-segment="1" tabindex="-1" aria-hidden="true"><span class="tracker-segment-fill"></span></button>
+                    <button type="button" class="tracker-node" role="tab" aria-selected="false" data-step="2">3</button>
+                    <button type="button" class="tracker-segment" data-segment="2" tabindex="-1" aria-hidden="true"><span class="tracker-segment-fill"></span></button>
+                    <button type="button" class="tracker-node" role="tab" aria-selected="false" data-step="3">4</button>
+                  </div>
+                </div>
+
+                <div class="tracker-detail" id="phaseDetail">
+                  <div class="tracker-detail-head">
+                    <span class="tracker-detail-name" id="phaseName">Фаза 1: Разработка</span>
+                    <span class="tracker-detail-status tracker-detail-status--active" id="phaseStatus">Идёт сейчас</span>
+                  </div>
+                  <div class="tracker-detail-date" id="phaseDate">Этап 1 из 4 · Версия 26.3</div>
+                  <p class="tracker-detail-desc" id="phaseDesc">
+                    Делаем Vanilla++ контент, балансим мобов, настраиваем бота авторизации и допиливаем крафты.
+                  </p>
+                </div>
+              </aside>
+
+              <aside class="tracker-card" data-deck-card="1" aria-label="История сезонов">
+                <div>
+                  <div class="tracker-header">
+                    <span class="tracker-title">История Сезонов</span>
+                    <span class="tracker-counter" id="seasonCounter">3 из 3</span>
+                  </div>
+
+                  <div class="tracker-stepper" id="seasonStepper" role="tablist" aria-label="Сезоны проекта">
+                    <button type="button" class="tracker-node is-reached" role="tab" aria-selected="false" data-step="0">A</button>
+                    <button type="button" class="tracker-segment" data-segment="0" tabindex="-1" aria-hidden="true"><span class="tracker-segment-fill"></span></button>
+                    <button type="button" class="tracker-node is-reached" role="tab" aria-selected="false" data-step="1">1</button>
+                    <button type="button" class="tracker-segment" data-segment="1" tabindex="-1" aria-hidden="true"><span class="tracker-segment-fill"></span></button>
+                    <button type="button" class="tracker-node is-reached is-selected" role="tab" aria-selected="true" data-step="2">2</button>
+                  </div>
+                </div>
+
+                <div class="tracker-detail" id="seasonDetail">
+                  <div class="tracker-detail-head">
+                    <span class="tracker-detail-name" id="seasonName">Сезон 2: Fuzora</span>
+                    <span class="tracker-detail-status" id="seasonStatus">Скоро</span>
+                  </div>
+                  <div class="tracker-detail-date" id="seasonDate">В разработке · Версия 26.3</div>
+                  <p class="tracker-detail-desc" id="seasonDesc">
+                    Второй сезон с обновлёнными Vanilla++ механиками, новыми крафтами и свежим миром.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <section class="showcase-section" id="features">
+      <div class="container-wide">
+        <div class="section-head-center">
+          <h2 class="section-heading">Плюсы нашего проекта</h2>
+          <p class="section-subheading">Без лишних плагинов, доната и обязательных клиентских модов.</p>
+        </div>
+
+        <div class="pill-tabs-wrap">
+          <div class="pill-tabs" id="featureTabs" role="tablist" aria-label="Особенности проекта">
+            <div class="pill-slider" id="featureSlider" aria-hidden="true"></div>
+            <button type="button" class="pill-tab is-active" role="tab" aria-selected="true" data-feature-tab="gameplay">
+              <img src="/assets/icons/globe.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Чистота геймплея
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-feature-tab="rules">
+              <img src="/assets/icons/shield.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Правила
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-feature-tab="vanilla">
+              <img src="/assets/icons/puzzle.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Эксклюзивность
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-feature-tab="wiki">
+              <img src="/assets/icons/library.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Википедия
+            </button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-feature-tab="profiles">
+              <img src="/assets/icons/skin.png" alt="" class="i8 i8--tab" width="16" height="16">
+              Профили
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-card showcase-card--compact" id="showcaseCard">
+          <div class="showcase-info">
+            <div>
+              <div class="showcase-badge" id="showcaseBadge">Чистота геймплея</div>
+              <h3 class="showcase-title" id="showcaseTitle">Свободное выживание без приватов</h3>
+              <p class="showcase-desc" id="showcaseDesc">
+                На сервере нет приватов и лишних плагинов. Мир полностью открыт для выживания и построек, а новые предметы и мобы дополняют ванильную игру.
+              </p>
+            </div>
+            <div>
+              <a href="/rules" class="btn btn-secondary" id="showcaseLink" data-pjax data-route="/rules">Подробнее о Правилах</a>
+            </div>
+          </div>
+
+          <div class="showcase-media">
+            <div class="showcase-media-frame" id="showcaseMedia">
+              <video class="showcase-promo-video" src="/assets/amethyst_promo_web.mp4" loop muted playsinline preload="none" poster="/assets/optimized/world-night.webp" aria-label="Промо аметистовой брони Fuzora"></video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <section class="faq-section" id="faq">
+      <div class="container-narrow">
+        <div class="faq-header">
+          <h2 class="section-heading" style="margin-bottom:0">Ответы на вопросы</h2>
+          <button type="button" class="faq-toggle-all" id="faqToggleAll">Показать всё</button>
+        </div>
+
+        <div class="accordion-list" id="faqAccordion">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger" aria-expanded="true">
+              <span>Что такое Vanilla++?</span>
+              <img src="/assets/icons/chevron.png" alt="" class="accordion-chevron i8 i8--invert-light" width="16" height="16">
+            </button>
+            <div class="accordion-panel"><div class="accordion-body"><div class="accordion-body-inner">
+              Главная идея Vanilla++ в том, чтобы не ломать привычный Minecraft, а аккуратно дополнять его новыми предметами и механиками, которые ощущаются как часть ванильной игры.
+            </div></div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Как зайти на сервер и пройти авторизацию?</span>
+              <img src="/assets/icons/chevron.png" alt="" class="accordion-chevron i8 i8--invert-light" width="16" height="16">
+            </button>
+            <div class="accordion-panel"><div class="accordion-body"><div class="accordion-body-inner">
+              Авторизация проходит через Discord или Telegram на странице <a href="/auth" data-pjax data-route="/auth">входа и регистрации</a>. После привязки профиля вы получите доступ к серверу.
+            </div></div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Сколько длится сезон?</span>
+              <img src="/assets/icons/chevron.png" alt="" class="accordion-chevron i8 i8--invert-light" width="16" height="16">
+            </button>
+            <div class="accordion-panel"><div class="accordion-body"><div class="accordion-body-inner">
+              Минимальный срок сезона: 2 месяца.
+            </div></div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Какая валюта на сервере?</span>
+              <img src="/assets/icons/chevron.png" alt="" class="accordion-chevron i8 i8--invert-light" width="16" height="16">
+            </button>
+            <div class="accordion-panel"><div class="accordion-body"><div class="accordion-body-inner">
+              Мы используем алмазы.
+            </div></div></div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span>Как связаться с модераторами?</span>
+              <img src="/assets/icons/chevron.png" alt="" class="accordion-chevron i8 i8--invert-light" width="16" height="16">
+            </button>
+            <div class="accordion-panel"><div class="accordion-body"><div class="accordion-body-inner">
+              Если вы столкнулись с проблемами на сервере или хотите задать вопрос, перейдите в категорию <a href="/wiki#moderator-contact" data-pjax data-route="/wiki">Модерация на вики</a>.
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <section class="links-section">
+      <div class="container-narrow">
+        <div class="section-head-center">
+          <h2 class="section-heading">Полезные ссылки</h2>
+          <p class="section-subheading">Основные разделы и контакты проекта.</p>
+        </div>
+
+        <div class="links-grid">
+          <div class="link-card">
+            <div class="link-card-top">
+              <span class="link-badge link-badge--mint" aria-hidden="true">
+                <img src="/assets/icons/shield.png" alt="" class="i8" width="22" height="22">
+              </span>
+              <div>
+                <h3 class="link-card-title">Правила сервера</h3>
+                <p class="link-card-desc">Узнайте, что разрешено, а что запрещено на сервере.</p>
+              </div>
+            </div>
+            <a href="/rules" class="link-card-btn" data-pjax data-route="/rules">Открыть правила</a>
+          </div>
+
+          <div class="link-card">
+            <div class="link-card-top">
+              <span class="link-badge link-badge--wiki" aria-hidden="true">
+                <img src="/assets/icons/library.png" alt="" class="i8" width="22" height="22">
+              </span>
+              <div>
+                <h3 class="link-card-title">Вики сервера</h3>
+                <p class="link-card-desc">Новые крафты, ванильные изменения и усиленные мобы.</p>
+              </div>
+            </div>
+            <a href="/wiki" class="link-card-btn" data-pjax data-route="/wiki">Перейти на вики</a>
+          </div>
+
+          <div class="link-card">
+            <div class="link-card-top">
+              <span class="link-badge link-badge--tg" aria-hidden="true">
+                <img src="/assets/icons/telegram.png" alt="" class="i8" width="22" height="22">
+              </span>
+              <div>
+                <h3 class="link-card-title">Telegram канал</h3>
+                <p class="link-card-desc">Новости проекта, анонсы обновлений и связь с админами.</p>
+              </div>
+            </div>
+            <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer" class="link-card-btn">Перейти в Telegram</a>
+          </div>
+
+          <div class="link-card">
+            <div class="link-card-top">
+              <span class="link-badge link-badge--dc" aria-hidden="true">
+                <img src="/assets/icons/discord.png" alt="" class="i8" width="22" height="22">
+              </span>
+              <div>
+                <h3 class="link-card-title">Discord сервер</h3>
+                <p class="link-card-desc">Общение с игроками, поиск команды и голосовые каналы.</p>
+              </div>
+            </div>
+            <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer" class="link-card-btn">Перейти в Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="/assets/optimized/fuzora.webp" alt="Fuzora" class="footer-logo-img" width="26" height="26">
+          <span>Fuzora является частью сети серверов <a href="https://mettaneko.ru" target="_blank" rel="noopener noreferrer" style="color:var(--pastel-ice);font-weight:600">mettaneko</a></span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fuzora. Все права защищены.</span>
+        <div class="footer-links">
+          <a href="/" data-pjax data-route="/">Главная</a>
+          <a href="/rules" data-pjax data-route="/rules">Правила</a>
+          <a href="/wiki" data-pjax data-route="/wiki">Вики</a>
+          <a href="/auth" data-pjax data-route="/auth">Войти</a>
+          <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

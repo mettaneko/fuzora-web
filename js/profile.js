@@ -361,6 +361,7 @@ export function initProfilePage() {
   });
 
   (async () => {
+    console.log('[fuzora:auth] initProfilePage async: isPublicView=', isPublicView, 'viewedPlayer=', viewedPlayer);
     if (isPublicView) {
       try {
         const data = await apiRequest(`/api/profile/public?nickname=${encodeURIComponent(viewedPlayer)}`);
@@ -372,12 +373,16 @@ export function initProfilePage() {
       return;
     }
     const tok = getToken();
+    console.log('[fuzora:auth] initProfilePage async: token length=', tok?.length, 'token preview=', tok?.substring(0, 20));
     if (!tok) {
+      console.log('[fuzora:auth] No token, skipping API call');
       ctx.render();
       return;
     }
     try {
+      console.log('[fuzora:auth] Calling /api/me...');
       const data = await apiRequest('/api/me');
+      console.log('[fuzora:auth] /api/me response:', data?.nickname);
       state = { ...state, ...data, demo: false };
       if (state.nickname && !state.needsNick) {
         localStorage.setItem('fuzora_my_nick', state.nickname);
@@ -402,6 +407,7 @@ export function initProfilePage() {
           .catch(() => {});
       }, 60000);
     } catch (err) {
+      console.error('[fuzora:auth] /api/me error:', err?.status, err?.message);
       if (err?.status === 401) {
         setToken('');
         syncHeaderAuthButton();

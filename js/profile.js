@@ -231,7 +231,6 @@ export function initProfilePage() {
         }
       }
 
-      const publicHidden = Boolean(state.isPublicView);
       const privateOverlay = document.getElementById('profilePrivateOverlay');
       if (privateOverlay) {
         privateOverlay.hidden = !isPrivateView;

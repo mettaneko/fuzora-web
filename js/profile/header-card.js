@@ -1,4 +1,4 @@
-import { API_BASE, apiRequest, getToken, setToken, showToast, DEMO_STATE_KEY } from './api.js';
+import { API_BASE, apiRequest, getToken, setToken, showToast, DEMO_STATE_KEY, TOKEN_KEY } from './api.js';
 import { DEFAULT_ACCENT_COLOR, OWN_ACCENT_STORAGE_KEY, clampAccentLightness, createBadgeIcon } from './state.js';
 import { ensureActiveSlider, ensureGlideHoverSlider, observeSlider, positionSlider } from '../sliders.js';
 

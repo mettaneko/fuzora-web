@@ -1,7 +1,7 @@
 export const TOKEN_KEY = 'fuzora_auth_token';
 export const DEMO_STATE_KEY = 'fuzora_demo_profile';
 
-export const API_BASE = window.FUZORA_API_BASE ?? 'https://api.fuzora.mttnk.me';
+export const API_BASE = window.FUZORA_API_BASE ?? 'https://api.fuzora.mttnk.me:38443';
 
 // One-time extraction: runs on first getToken() call to handle OAuth redirect
 // tokens from URL before any localStorage check.

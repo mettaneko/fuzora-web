@@ -4,7 +4,21 @@ export const DEMO_STATE_KEY = 'fuzora_demo_profile';
 export const API_BASE = window.FUZORA_API_BASE ?? 'https://ru.fuzora.mttnk.me:38443';
 
 export function getToken() {
-  return localStorage.getItem(TOKEN_KEY) || '';
+  const stored = localStorage.getItem(TOKEN_KEY);
+  if (stored) return stored;
+
+  // Extract token from URL query params (OAuth callback redirect)
+  const params = new URLSearchParams(window.location.search);
+  const urlToken = params.get('token');
+  if (urlToken) {
+    localStorage.setItem(TOKEN_KEY, urlToken);
+    // Clean the URL: remove ?token=xxx so reload doesn't re-trigger
+    const cleanUrl = window.location.pathname + window.location.hash;
+    if (window.location.search) {
+      history.replaceState(null, '', cleanUrl);
+    }
+  }
+  return urlToken || '';
 }
 
 export function setToken(token) {

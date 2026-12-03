@@ -67,8 +67,10 @@ export function syncHeaderAuthButton() {
           // Invalid token in header — clear it to prevent broken state
           if (err?.status === 401) {
             setToken('');
-            // Full reload to re-evaluate auth state
-            window.location.href = '/auth';
+            // Avoid redirect loop: only redirect if we're not already on /auth
+            if (window.location.pathname !== '/auth') {
+              window.location.href = '/auth';
+            }
           }
         });
     }

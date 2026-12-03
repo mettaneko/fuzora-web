@@ -8,7 +8,9 @@
   <script>
     (function(){
       var p=location.pathname+location.search+location.hash;
-      if(p && p!=='/' && p!=='/404.html'){
+      var flag='__fuzora_nav='+encodeURIComponent(p);
+      if(p && p!=='/' && p!=='/404.html' && document.cookie.indexOf(flag)===-1){
+        document.cookie=flag+';path=/;max-age=60';
         location.replace('/'+p.replace(/^\//,''));
       } else {
         location.replace('/');

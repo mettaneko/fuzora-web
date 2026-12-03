@@ -410,7 +410,9 @@ export function initProfilePage() {
         setToken('');
         syncHeaderAuthButton();
         // Token is invalid — redirect to auth to prevent broken profile view / redirect loops
-        window.location.href = '/auth';
+        if (window.location.pathname !== '/auth') {
+          window.location.href = '/auth';
+        }
       } else {
         showToast(`Ошибка загрузки профиля: ${err?.message || 'Сервер недоступен'}`);
       }

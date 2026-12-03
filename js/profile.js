@@ -20,14 +20,16 @@ export function initProfilePage() {
   const root = document.getElementById('profileApp');
   if (!root) return;
 
+  // Always sync the header auth button — the token may have been saved to
+  // localStorage on a previous page load (e.g. /profile?token=xxx was cleaned)
+  // or extracted by getToken() → _extractUrlToken() on this load.
+  // Only clean the URL if a token param is still present.
   const params = new URLSearchParams(window.location.search);
   const urlToken = params.get('token');
   if (urlToken) {
-    // Token was already extracted by getToken() → _extractUrlToken() in api.js,
-    // so localStorage is already populated. Just clean the URL and sync the header.
     window.history.replaceState({}, '', window.location.pathname);
-    syncHeaderAuthButton();
   }
+  syncHeaderAuthButton();
   if (params.get('error') === 'discord_already_linked') showToast('Этот аккаунт Discord уже привязан к другому профилю');
   if (params.get('discord_linked') === '1') showToast('Discord успешно привязан!');
   if (params.get('error') === 'telegram_already_linked') showToast('Этот аккаунт Telegram уже привязан к другому профилю');

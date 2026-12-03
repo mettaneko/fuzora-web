@@ -1,4 +1,4 @@
-import { API_BASE, DEMO_STATE_KEY, apiRequest, getToken, setToken, showToast } from './profile/api.js';
+import { API_BASE, DEMO_STATE_KEY, apiRequest, getToken, setToken, TOKEN_KEY, showToast } from './profile/api.js';
 import { BADGE_CATALOG, OWN_ACCENT_STORAGE_KEY, createBadgeIcon, createDefaultState } from './profile/state.js';
 import { initBadges } from './profile/badges.js';
 import { initColors } from './profile/colors.js';
@@ -23,9 +23,16 @@ export function initProfilePage() {
   const params = new URLSearchParams(window.location.search);
   const urlToken = params.get('token');
   if (urlToken) {
-    setToken(urlToken);
-    syncHeaderAuthButton();
-    window.history.replaceState({}, '', window.location.pathname);
+    const existingToken = localStorage.getItem(TOKEN_KEY);
+    // If token already in localStorage, the URL token is stale — just clean the URL
+    if (existingToken) {
+      window.history.replaceState({}, '', window.location.pathname);
+    } else {
+      // New token from OAuth redirect — store it, then clean URL
+      setToken(urlToken);
+      syncHeaderAuthButton();
+      window.history.replaceState({}, '', window.location.pathname);
+    }
   }
   if (params.get('error') === 'discord_already_linked') showToast('Этот аккаунт Discord уже привязан к другому профилю');
   if (params.get('discord_linked') === '1') showToast('Discord успешно привязан!');
@@ -402,6 +409,8 @@ export function initProfilePage() {
       if (err?.status === 401) {
         setToken('');
         syncHeaderAuthButton();
+        // Token is invalid — redirect to auth to prevent broken profile view / redirect loops
+        window.location.href = '/auth';
       } else {
         showToast(`Ошибка загрузки профиля: ${err?.message || 'Сервер недоступен'}`);
       }

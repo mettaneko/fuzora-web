@@ -20,7 +20,8 @@ async function fetchPageDoc(urlObj) {
 
   for (const target of candidates) {
     try {
-      const res = await fetch(target, { headers: { 'X-Requested-With': 'pjax' } });
+      const fetchUrl = target + (urlObj.search || '');
+      const res = await fetch(fetchUrl, { headers: { 'X-Requested-With': 'pjax' } });
       if (res.ok) {
         const html = await res.text();
         pageCache.set(key, html);

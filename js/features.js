@@ -1,5 +1,6 @@
 import { positionSlider, ensureGlideHoverSlider } from './sliders.js';
 import { el, loadJsonArray, sanitizeHexColor, sanitizeAssetPath } from './sanitize.js';
+import { getToken } from './profile/api.js';
 
 function createCraftBoxesRow(items) {
   const row = el('div', 'showcase-crafts-row');
@@ -137,7 +138,7 @@ export function initFeatureTabs() {
       title: 'Уникальный стиль и защита',
       desc: 'Привяжите Discord, настройте цвет или градиент ника, выберите бейджики из коллекций, загрузите скин и включите 2FA для защиты аккаунта.',
       linkText: 'Открыть профиль',
-      linkHref: '/profile',
+      linkHref: () => (getToken() ? '/profile' : '/auth'),
       linkRoute: '/profile',
       renderDom: () => {
         const img = document.createElement('img');
@@ -183,7 +184,8 @@ export function initFeatureTabs() {
         if (descEl) descEl.textContent = data.desc;
         if (linkEl) {
           linkEl.textContent = data.linkText;
-          linkEl.setAttribute('href', data.linkHref);
+          const href = typeof data.linkHref === 'function' ? data.linkHref() : data.linkHref;
+          linkEl.setAttribute('href', href);
           linkEl.setAttribute('data-route', data.linkRoute);
         }
         if (mediaEl) {

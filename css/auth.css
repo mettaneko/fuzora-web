@@ -152,3 +152,30 @@
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
+@media (max-width: 1024px) {
+  .auth-provider-btn,
+  .auth-submit-btn,
+  .auth-input {
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-section {
+    padding: 2.25rem 1rem 3rem;
+  }
+
+  .auth-card {
+    padding: 1.65rem 1.25rem;
+  }
+
+  .auth-title {
+    font-size: 1.4rem;
+  }
+
+  .auth-code-value {
+    font-size: 1.3rem;
+    word-break: break-all;
+  }
+}

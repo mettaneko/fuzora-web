@@ -437,3 +437,161 @@
   border-color: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
 }
+
+.link-card:active,
+.link-card-btn:active,
+.pill-tab:active,
+.faq-toggle-all:active,
+.accordion-trigger:active {
+  transform: scale(0.985);
+}
+
+.link-card,
+.link-card-btn,
+.pill-tab,
+.faq-toggle-all,
+.accordion-trigger {
+  transition-property: background-color, border-color, color, transform, opacity;
+}
+
+/* Tablet breakpoint (769px - 1024px) */
+@media (max-width: 1024px) {
+  .showcase-section,
+  .faq-section,
+  .links-section {
+    padding: 3.25rem 0;
+  }
+
+  .showcase-card,
+  .showcase-card--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-info {
+    padding: 1.75rem;
+  }
+
+  .showcase-media {
+    padding: 0 1.75rem 1.75rem;
+  }
+
+  .showcase-mini-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pill-tab {
+    min-height: 42px;
+  }
+
+  .faq-toggle-all,
+  .link-card-btn {
+    min-height: 44px;
+  }
+}
+
+/* Smartphone breakpoint (up to 768px) */
+@media (max-width: 768px) {
+  .showcase-section,
+  .faq-section,
+  .links-section {
+    padding: 2.5rem 0;
+  }
+
+  .section-head-center {
+    margin-bottom: 1.4rem;
+  }
+
+  .section-subheading {
+    font-size: 0.92rem;
+  }
+
+  .pill-tabs-wrap {
+    margin-bottom: 1.25rem;
+  }
+
+  .pill-tabs {
+    width: 100%;
+    max-width: 100%;
+    gap: 0.25rem;
+    padding: 0.3rem;
+  }
+
+  .pill-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .showcase-info {
+    padding: 1.35rem 1.15rem;
+    gap: 1.1rem;
+  }
+
+  .showcase-title {
+    font-size: 1.3rem;
+  }
+
+  .showcase-media {
+    padding: 0 1.15rem 1.15rem;
+  }
+
+  .showcase-media-frame,
+  .showcase-card--compact .showcase-media-frame {
+    min-height: 220px;
+  }
+
+  .showcase-rich-panel {
+    padding: 1rem;
+  }
+
+  .showcase-mini-grid,
+  .showcase-mini-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-crafts-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .faq-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .faq-toggle-all {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .accordion-trigger {
+    font-size: 1rem;
+    min-height: 52px;
+    padding: 1rem 0;
+  }
+
+  .links-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .link-card {
+    padding: 1.1rem;
+  }
+
+  .link-card-btn {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .showcase-crafts-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -45,29 +45,88 @@ export function applyNickStyle(elNode, profile) {
   }
 }
 
+function syncMobileDrawerAuth(isLoggedIn, nick, avatarUrl) {
+  const link = document.getElementById('mobileDrawerAuthLink');
+  if (!link) return;
+  const icon = document.getElementById('mobileDrawerAuthIcon');
+  const title = document.getElementById('mobileDrawerAuthTitle');
+  const sub = document.getElementById('mobileDrawerAuthSub');
+
+  if (isLoggedIn) {
+    link.href = '/profile';
+    link.dataset.route = '/profile';
+    if (title) title.textContent = nick || 'Профиль';
+    if (sub) sub.textContent = 'Открыть профиль игрока';
+    if (icon) {
+      icon.src = avatarUrl || `https://mc-heads.net/avatar/${encodeURIComponent(nick || 'Steve')}/64`;
+      icon.classList.remove('i8--invert-light');
+      icon.classList.add('is-avatar');
+    }
+  } else {
+    link.href = '/auth';
+    link.dataset.route = '/auth';
+    if (title) title.textContent = 'Авторизация';
+    if (sub) sub.textContent = 'Войти через Discord или Telegram';
+    if (icon) {
+      icon.src = '/assets/icons/login.png';
+      icon.classList.add('i8--invert-light');
+      icon.classList.remove('is-avatar');
+    }
+  }
+}
+
 export function syncHeaderAuthButton() {
   const btn = document.querySelector('.header-auth-btn');
   if (!btn) return;
   const label = btn.querySelector('.header-auth-label');
+  const btnIcon = btn.querySelector('img');
   const tok = getToken();
-  console.log('[fuzora:auth] syncHeaderAuthButton: token from getToken():', !!tok, 'length:', tok?.length, 'localStorage:', localStorage.getItem(TOKEN_KEY)?.substring(0, 20) + '...');
+  const cachedNick = (localStorage.getItem('fuzora_my_nick') || '').trim();
+  let cachedAvatar = '';
+  try {
+    const cachedProfile = JSON.parse(localStorage.getItem('fuzora_profile_cache') || 'null');
+    if (cachedProfile?.skinHeadUrl) cachedAvatar = cachedProfile.skinHeadUrl;
+  } catch {}
+
   if (tok) {
     btn.href = '/profile';
     btn.dataset.route = '/profile';
+    btn.setAttribute('aria-label', cachedNick ? `Профиль ${cachedNick}` : 'Профиль');
     if (label) label.textContent = 'Профиль';
-    if (!localStorage.getItem(OWN_ACCENT_STORAGE_KEY) && !window.__fuzoraAccentSynced && !document.getElementById('profileApp')) {
+    const avatarSrc = cachedAvatar || (cachedNick ? `https://mc-heads.net/avatar/${encodeURIComponent(cachedNick)}/48` : '');
+    if (btnIcon && avatarSrc) {
+      btnIcon.src = avatarSrc;
+      btnIcon.className = 'header-auth-avatar';
+      btnIcon.width = 22;
+      btnIcon.height = 22;
+    }
+    syncMobileDrawerAuth(true, cachedNick, avatarSrc);
+
+    if ((!localStorage.getItem(OWN_ACCENT_STORAGE_KEY) || !cachedNick) && !window.__fuzoraAccentSynced && !document.getElementById('profileApp')) {
       window.__fuzoraAccentSynced = true;
       apiRequest('/api/me')
         .then((data) => {
+          if (data?.nickname) {
+            try { localStorage.setItem('fuzora_my_nick', data.nickname); } catch {}
+          }
           if (data?.accentColor) {
             localStorage.setItem(OWN_ACCENT_STORAGE_KEY, data.accentColor);
             applySiteAccentColor(data.accentColor);
           }
+          const freshAvatar = data?.skinHeadUrl || (data?.nickname ? `https://mc-heads.net/avatar/${encodeURIComponent(data.skinName || data.nickname)}/64` : '');
+          if (freshAvatar && btnIcon) {
+            btnIcon.src = freshAvatar;
+            btnIcon.className = 'header-auth-avatar';
+            btnIcon.width = 22;
+            btnIcon.height = 22;
+          }
+          syncMobileDrawerAuth(true, data?.nickname || cachedNick, freshAvatar);
         })
         .catch((err) => {
           // Invalid token in header — clear it to prevent broken state
           if (err?.status === 401) {
             setToken('');
+            syncMobileDrawerAuth(false, '', '');
             // Avoid redirect loop: only redirect if we're not already on /auth
             if (window.location.pathname !== '/auth') {
               window.location.href = '/auth';
@@ -78,7 +137,15 @@ export function syncHeaderAuthButton() {
   } else {
     btn.href = '/auth';
     btn.dataset.route = '/auth';
+    btn.setAttribute('aria-label', 'Войти');
     if (label) label.textContent = 'Войти';
+    if (btnIcon) {
+      btnIcon.src = '/assets/icons/login.png';
+      btnIcon.className = 'i8 i8--invert-dark';
+      btnIcon.width = 16;
+      btnIcon.height = 16;
+    }
+    syncMobileDrawerAuth(false, '', '');
   }
 }
 

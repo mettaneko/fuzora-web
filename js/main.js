@@ -9,6 +9,49 @@ import { initEasterEgg } from './easter-egg.js';
 import { syncHeaderAuthButton, initAuthPage, initProfilePage, restoreOwnSiteAccent } from './profile.js';
 import { initGlobalSearch } from './search.js';
 
+let scrollRevealObserver = null;
+
+function initScrollReveal() {
+  if (scrollRevealObserver) {
+    scrollRevealObserver.disconnect();
+    scrollRevealObserver = null;
+  }
+
+  const targets = document.querySelectorAll(
+    '#pjax-root .showcase-card, #pjax-root .link-card, #pjax-root .faq-section .accordion-item, #pjax-root .rule-card, #pjax-root .callout, #pjax-root .mod-card, #pjax-root .auth-card'
+  );
+  if (!targets.length) return;
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof IntersectionObserver === 'undefined') {
+    targets.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+
+  const vh = window.innerHeight || 800;
+  scrollRevealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          scrollRevealObserver?.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+  );
+
+  targets.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.96) {
+      el.classList.add('is-revealed');
+    } else {
+      el.classList.add('reveal-block');
+      scrollRevealObserver.observe(el);
+    }
+  });
+}
+
 function initPageModules() {
   initHeroVideo();
   initHeroDeckAndSteppers();
@@ -20,6 +63,7 @@ function initPageModules() {
   syncHeaderAuthButton();
   initAuthPage();
   initProfilePage();
+  initScrollReveal();
 }
 
 function syncAllSliders(animate = false) {

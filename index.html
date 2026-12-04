@@ -18,9 +18,13 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-        <span>Меню</span>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+        <span class="burger-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="mobile-menu-label">Меню</span>
       </button>
 
       <a href="/" class="header-brand" data-pjax data-route="/" aria-label="Fuzora — На главную">
@@ -57,14 +61,64 @@
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <a href="/" class="is-active" data-pjax data-route="/">Главная</a>
-    <a href="/rules" data-pjax data-route="/rules">Правила</a>
-    <a href="/wiki" data-pjax data-route="/wiki">Вики</a>
-    <a href="/auth" data-pjax data-route="/auth">Авторизация</a>
-    <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer">Telegram канал</a>
-    <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer">Discord сервер</a>
-  </div>
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Мобильное меню">
+    <div class="mobile-drawer-head">
+      <div class="mobile-drawer-brand">
+        <img src="/assets/optimized/fuzora.webp" alt="" class="brand-logo-img" width="28" height="28">
+        <span>Fuzora</span>
+        <span class="beta-badge">βeta</span>
+      </div>
+      <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="Закрыть меню">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer-search">
+      <div class="mobile-search-input-wrap">
+        <img src="/assets/icons/search.png" alt="" class="i8 i8--invert-light mobile-search-icon" width="16" height="16">
+        <input type="search" id="mobileDrawerSearchInput" class="mobile-search-input" placeholder="Поиск игроков, крафтов, правил..." autocomplete="off" aria-label="Поиск игроков и разделов">
+        <button type="button" id="mobileDrawerSearchClear" class="mobile-search-clear" aria-label="Очистить поиск" hidden>&times;</button>
+      </div>
+      <div class="mobile-search-results" id="mobileDrawerSearchResults" hidden></div>
+    </div>
+
+    <nav class="mobile-drawer-nav" aria-label="Разделы сайта">
+      <a href="/" class="mobile-drawer-link is-active" data-pjax data-route="/">
+        <img src="/assets/icons/globe.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        <span>Главная</span>
+      </a>
+      <a href="/rules" class="mobile-drawer-link" data-pjax data-route="/rules">
+        <img src="/assets/icons/shield.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        <span>Правила</span>
+      </a>
+      <a href="/wiki" class="mobile-drawer-link" data-pjax data-route="/wiki">
+        <img src="/assets/icons/library.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        <span>Вики</span>
+      </a>
+    </nav>
+
+    <div class="mobile-drawer-divider"></div>
+
+    <a href="/auth" class="mobile-drawer-link mobile-drawer-auth" id="mobileDrawerAuthLink" data-pjax data-route="/auth">
+      <img src="/assets/icons/login.png" alt="" class="i8 i8--invert-light mobile-drawer-auth-icon" id="mobileDrawerAuthIcon" width="22" height="22">
+      <span class="mobile-drawer-auth-info">
+        <span class="mobile-drawer-auth-title" id="mobileDrawerAuthTitle">Авторизация</span>
+        <span class="mobile-drawer-auth-sub" id="mobileDrawerAuthSub">Войти через Discord или Telegram</span>
+      </span>
+    </a>
+
+    <div class="mobile-drawer-socials">
+      <a href="https://t.me/fuzoraproject" target="_blank" rel="noopener noreferrer" class="mobile-drawer-social">
+        <img src="/assets/icons/telegram.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        <span>Telegram</span>
+      </a>
+      <a href="https://discord.gg/apjan6SgMG" target="_blank" rel="noopener noreferrer" class="mobile-drawer-social">
+        <img src="/assets/icons/discord.png" alt="" class="i8 i8--invert-light" width="18" height="18">
+        <span>Discord</span>
+      </a>
+    </div>
+  </aside>
 
   <main id="pjax-root">
     <section class="hero-section" id="home">

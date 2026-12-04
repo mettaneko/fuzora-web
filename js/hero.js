@@ -60,6 +60,11 @@ export function initHeroDeckAndSteppers() {
   const deck = document.getElementById('heroDeck');
   if (!deck) return;
 
+  const statusHint = document.getElementById('deckStatusHint');
+  if (statusHint && window.matchMedia && window.matchMedia('(hover: none)').matches) {
+    statusHint.textContent = 'Нажмите на этап';
+  }
+
   const deckPills = deck.querySelector('.deck-switch-pills');
   const deckSlider = ensureActiveSlider(deckPills);
   ensureGlideHoverSlider(deckPills, '.deck-switch-btn', false);

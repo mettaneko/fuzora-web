@@ -1,6 +1,7 @@
 import { el, loadJsonArray, sanitizeHexColor } from './sanitize.js';
 import { API_BASE, BADGE_CATALOG, applyNickStyle, createBadgeIcon } from './profile.js';
 import { navigateToUrl } from './router.js';
+import { closeMobileDrawer } from './navigation.js';
 
 const STATIC_SECTIONS = [
   { title: 'Главная страница', sub: 'Основная информация и статус Fuzora', tag: 'Страница', url: '/', icon: 'assets/icons/globe.png' },
@@ -97,14 +98,17 @@ export function initGlobalSearch() {
   function closeSearch() {
     backdrop.classList.remove('is-open');
     backdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = document.getElementById('mobileDrawer')?.classList.contains('is-open') ? 'hidden' : '';
     input.value = '';
     focusedIdx = -1;
     if (playerAbort) playerAbort.abort();
   }
 
   function openSearch() {
+    closeMobileDrawer();
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
     renderResults('');
     setTimeout(() => input.focus(), 20);
   }
@@ -341,4 +345,151 @@ export function initGlobalSearch() {
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) closeSearch();
   });
+
+  // Inline live player & site search inside mobile/tablet drawer
+  const mobileInput = document.getElementById('mobileDrawerSearchInput');
+  const mobileResults = document.getElementById('mobileDrawerSearchResults');
+  const mobileClear = document.getElementById('mobileDrawerSearchClear');
+
+  if (mobileInput && mobileResults) {
+    let mobileAbort = null;
+    let mobileTimer = null;
+
+    function goFromDrawer(url) {
+      mobileInput.value = '';
+      mobileResults.hidden = true;
+      mobileResults.replaceChildren();
+      if (mobileClear) mobileClear.hidden = true;
+      if (mobileAbort) mobileAbort.abort();
+      closeMobileDrawer();
+      navigateToUrl(url);
+    }
+
+    function makeDrawerIconRow(item) {
+      const btn = makeIconRow(item);
+      const clone = btn.cloneNode(true);
+      clone.addEventListener('click', () => goFromDrawer(item.url));
+      return clone;
+    }
+
+    function makeDrawerPlayerRow(player, opts = {}) {
+      const nick = String(player.nickname || '').trim();
+      const btn = makePlayerRow(player, opts);
+      const clone = btn.cloneNode(true);
+      clone.addEventListener('click', () => goFromDrawer(`/profile?player=${encodeURIComponent(nick)}`));
+      return clone;
+    }
+
+    async function renderDrawerResults(rawQuery, apiData = null, isLoading = false) {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) {
+        mobileResults.hidden = true;
+        mobileResults.replaceChildren();
+        return;
+      }
+
+      const wikiItems = await getWikiItems();
+      const frag = document.createDocumentFragment();
+
+      const playersList = Array.isArray(apiData)
+        ? [...apiData]
+        : (Array.isArray(apiData?.players) ? [...apiData.players] : []);
+      const seenNicks = new Set(playersList.map((p) => String(p.nickname || '').trim().toLowerCase()).filter(Boolean));
+      const maybeList = Array.isArray(apiData?.maybePlayers)
+        ? apiData.maybePlayers.filter((p) => {
+            const k = String(p.nickname || '').trim().toLowerCase();
+            if (!k || seenNicks.has(k)) return false;
+            seenNicks.add(k);
+            return true;
+          })
+        : [];
+
+      if (playersList.length) {
+        frag.appendChild(el('div', 'search-group-label', 'Игроки'));
+        playersList.slice(0, 5).forEach((p) => frag.appendChild(makeDrawerPlayerRow(p)));
+      }
+
+      if (maybeList.length) {
+        frag.appendChild(el('div', 'search-group-label', 'Возможно, это...'));
+        maybeList.slice(0, 4).forEach((p) => frag.appendChild(makeDrawerPlayerRow(p, { isHistoryMatch: true })));
+      }
+
+      const matchedStatic = STATIC_SECTIONS.filter(
+        (s) => s.title.toLowerCase().includes(q) || s.sub.toLowerCase().includes(q)
+      ).slice(0, 4);
+
+      if (matchedStatic.length) {
+        frag.appendChild(el('div', 'search-group-label', 'Разделы'));
+        matchedStatic.forEach((item) => frag.appendChild(makeDrawerIconRow(item)));
+      }
+
+      const matchedWiki = wikiItems
+        .filter((w) => w.title.toLowerCase().includes(q) || w.sub.toLowerCase().includes(q))
+        .slice(0, 5);
+
+      if (matchedWiki.length) {
+        frag.appendChild(el('div', 'search-group-label', 'Вики'));
+        matchedWiki.forEach((item) => frag.appendChild(makeDrawerIconRow(item)));
+      }
+
+      if (!frag.childElementCount) {
+        frag.appendChild(
+          el(
+            'div',
+            'search-empty',
+            isLoading ? 'Ищем игроков...' : 'Ничего не найдено. Введите ник игрока, крафт или раздел.'
+          )
+        );
+      }
+
+      mobileResults.replaceChildren(frag);
+      mobileResults.hidden = false;
+    }
+
+    mobileInput.addEventListener('input', () => {
+      const val = mobileInput.value;
+      const clean = val.trim();
+      if (mobileClear) mobileClear.hidden = clean.length === 0;
+
+      clearTimeout(mobileTimer);
+      if (mobileAbort) mobileAbort.abort();
+
+      if (!clean) {
+        mobileResults.hidden = true;
+        mobileResults.replaceChildren();
+        return;
+      }
+
+      renderDrawerResults(val, null, clean.length >= 2);
+      if (clean.length < 2) return;
+
+      mobileTimer = setTimeout(async () => {
+        mobileAbort = new AbortController();
+        try {
+          const res = await fetch(`${API_BASE}/api/players/search?q=${encodeURIComponent(clean)}&_=${Date.now()}`, {
+            signal: mobileAbort.signal,
+            cache: 'no-store'
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          const players = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : []);
+          const maybePlayers = Array.isArray(data.maybePlayers) ? data.maybePlayers : [];
+          if (mobileInput.value.trim() === clean) {
+            renderDrawerResults(clean, { players, maybePlayers }, false);
+          }
+        } catch (_) {}
+      }, 220);
+    });
+
+    if (mobileClear) {
+      mobileClear.addEventListener('click', () => {
+        mobileInput.value = '';
+        mobileClear.hidden = true;
+        mobileResults.hidden = true;
+        mobileResults.replaceChildren();
+        if (mobileAbort) mobileAbort.abort();
+        mobileInput.focus();
+      });
+    }
+  }
 }

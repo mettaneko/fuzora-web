@@ -6,7 +6,7 @@ export function applySliderCoords(container, slider, active) {
   const y = aRect.top - cRect.top - container.clientTop;
   slider.style.width = `${aRect.width}px`;
   slider.style.height = `${aRect.height}px`;
-  slider.style.transform = `translate(${x}px, ${y}px)`;
+  slider.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   slider.style.opacity = '1';
   return true;
 }
@@ -84,7 +84,8 @@ export function ensureGlideHoverSlider(container, itemSelector, smallRadius = fa
   let isHoverInside = false;
 
   container.querySelectorAll(itemSelector).forEach((item) => {
-    item.addEventListener('pointerenter', () => {
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
       if (!isHoverInside) {
         hoverSlider.style.transition = 'none';
         applySliderCoords(container, hoverSlider, item);

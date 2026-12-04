@@ -362,19 +362,21 @@
 .tracker-segment-fill {
   display: block;
   height: 100%;
-  width: 0%;
+  width: 100%;
   background-color: var(--accent-site);
   border-radius: var(--radius-pill);
   opacity: 0;
+  transform: scaleX(0);
   transform-origin: left center;
+  will-change: transform, opacity;
   transition:
-    width 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo),
     opacity 260ms ease,
     box-shadow 260ms ease;
 }
 
 .tracker-segment.is-filled .tracker-segment-fill {
-  width: 100%;
+  transform: scaleX(1);
   opacity: 0.88;
   box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.45);
 }
@@ -444,4 +446,112 @@
   font-size: 0.875rem;
   color: #e5e5e5;
   line-height: 1.5;
+}
+
+.tracker-node:active {
+  transform: scale(0.92);
+}
+
+.deck-switch-btn:active {
+  transform: scale(0.96);
+}
+
+/* Tablet breakpoint (769px - 1024px) */
+@media (max-width: 1024px) {
+  .hero-section {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .hero-bento {
+    padding: 2.25rem;
+    gap: 1.75rem;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .deck-switch-btn {
+    min-height: 38px;
+    padding: 0.4rem 0.95rem;
+  }
+
+  .tracker-node {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Smartphone breakpoint (up to 768px) */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 1.1rem 0 2rem;
+  }
+
+  .hero-bento {
+    padding: 1.5rem 1.15rem;
+    gap: 1.5rem;
+    min-height: auto;
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-title {
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 140px;
+    min-height: 44px;
+    padding: 0.72rem 1rem;
+  }
+
+  .hero-deck-controls {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .deck-switch-pills {
+    max-width: 100%;
+  }
+
+  .deck-switch-btn {
+    min-height: 40px;
+    padding: 0.42rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .tracker-card {
+    padding: 1.1rem 1rem;
+  }
+
+  .tracker-stepper {
+    gap: 6px;
+  }
+
+  .tracker-node {
+    width: 38px;
+    height: 38px;
+    font-size: 0.82rem;
+  }
+
+  .tracker-detail {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .tracker-detail-head {
+    flex-wrap: wrap;
+  }
+
+  .hero-deck-stage {
+    min-height: 240px;
+  }
 }

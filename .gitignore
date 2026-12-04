@@ -2,3 +2,5 @@
 .env*
 fuzora-pack.zip
 assets/v1.1.zip
+_backups/
+*.bak

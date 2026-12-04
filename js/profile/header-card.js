@@ -45,6 +45,12 @@ export function applyNickStyle(elNode, profile) {
   }
 }
 
+function resolveProfileAvatarUrl(data, fallbackNick = '') {
+  if (data?.skinHeadUrl) return data.skinHeadUrl;
+  const skinKey = data?.skinName || data?.nickname || fallbackNick || 'Steve';
+  return `https://mc-heads.net/avatar/${encodeURIComponent(skinKey)}/96`;
+}
+
 function syncMobileDrawerAuth(isLoggedIn, nick, avatarUrl) {
   const link = document.getElementById('mobileDrawerAuthLink');
   if (!link) return;
@@ -58,7 +64,7 @@ function syncMobileDrawerAuth(isLoggedIn, nick, avatarUrl) {
     if (title) title.textContent = nick || 'Профиль';
     if (sub) sub.textContent = 'Открыть профиль игрока';
     if (icon) {
-      icon.src = avatarUrl || `https://mc-heads.net/avatar/${encodeURIComponent(nick || 'Steve')}/64`;
+      icon.src = avatarUrl || resolveProfileAvatarUrl(null, nick);
       icon.classList.remove('i8--invert-light');
       icon.classList.add('is-avatar');
     }
@@ -82,38 +88,46 @@ export function syncHeaderAuthButton() {
   const btnIcon = btn.querySelector('img');
   const tok = getToken();
   const cachedNick = (localStorage.getItem('fuzora_my_nick') || '').trim();
-  let cachedAvatar = '';
+  let cachedProfile = null;
   try {
-    const cachedProfile = JSON.parse(localStorage.getItem('fuzora_profile_cache') || 'null');
-    if (cachedProfile?.skinHeadUrl) cachedAvatar = cachedProfile.skinHeadUrl;
+    cachedProfile = JSON.parse(localStorage.getItem('fuzora_profile_cache') || 'null');
   } catch {}
 
   if (tok) {
+    const nick = cachedProfile?.nickname || cachedNick;
+    const avatarSrc = cachedProfile ? resolveProfileAvatarUrl(cachedProfile, nick) : (nick ? resolveProfileAvatarUrl(null, nick) : '');
     btn.href = '/profile';
     btn.dataset.route = '/profile';
-    btn.setAttribute('aria-label', cachedNick ? `Профиль ${cachedNick}` : 'Профиль');
+    btn.setAttribute('aria-label', nick ? `Профиль ${nick}` : 'Профиль');
     if (label) label.textContent = 'Профиль';
-    const avatarSrc = cachedAvatar || (cachedNick ? `https://mc-heads.net/avatar/${encodeURIComponent(cachedNick)}/48` : '');
     if (btnIcon && avatarSrc) {
       btnIcon.src = avatarSrc;
       btnIcon.className = 'header-auth-avatar';
       btnIcon.width = 22;
       btnIcon.height = 22;
     }
-    syncMobileDrawerAuth(true, cachedNick, avatarSrc);
+    syncMobileDrawerAuth(true, nick, avatarSrc);
 
-    if ((!localStorage.getItem(OWN_ACCENT_STORAGE_KEY) || !cachedNick) && !window.__fuzoraAccentSynced && !document.getElementById('profileApp')) {
-      window.__fuzoraAccentSynced = true;
+    const needsSync = !window.__fuzoraHeaderProfileSynced && !document.getElementById('profileApp');
+    if (needsSync) {
+      window.__fuzoraHeaderProfileSynced = true;
       apiRequest('/api/me')
         .then((data) => {
           if (data?.nickname) {
-            try { localStorage.setItem('fuzora_my_nick', data.nickname); } catch {}
+            try {
+              localStorage.setItem('fuzora_my_nick', data.nickname);
+              localStorage.setItem('fuzora_profile_cache', JSON.stringify({
+                nickname: data.nickname,
+                skinName: data.skinName || '',
+                skinHeadUrl: data.skinHeadUrl || ''
+              }));
+            } catch {}
           }
           if (data?.accentColor) {
             localStorage.setItem(OWN_ACCENT_STORAGE_KEY, data.accentColor);
             applySiteAccentColor(data.accentColor);
           }
-          const freshAvatar = data?.skinHeadUrl || (data?.nickname ? `https://mc-heads.net/avatar/${encodeURIComponent(data.skinName || data.nickname)}/64` : '');
+          const freshAvatar = resolveProfileAvatarUrl(data, cachedNick);
           if (freshAvatar && btnIcon) {
             btnIcon.src = freshAvatar;
             btnIcon.className = 'header-auth-avatar';

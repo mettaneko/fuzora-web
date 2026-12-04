@@ -67,8 +67,20 @@ export function initProfilePage() {
         applyNickStyle(nickEl, state);
       }
       const avatarEl = document.getElementById('profileAvatarImg');
+      const resolvedAvatarUrl = state.skinHeadUrl || `https://mc-heads.net/avatar/${encodeURIComponent(state.skinName || state.nickname || 'Steve')}/96`;
       if (avatarEl) {
-        avatarEl.src = state.skinHeadUrl || `https://mc-heads.net/avatar/${encodeURIComponent(state.skinName || state.nickname || 'Steve')}/96`;
+        avatarEl.src = resolvedAvatarUrl;
+      }
+      if (!state.isPublicView && state.nickname) {
+        try {
+          localStorage.setItem('fuzora_my_nick', state.nickname);
+          localStorage.setItem('fuzora_profile_cache', JSON.stringify({
+            nickname: state.nickname,
+            skinName: state.skinName || '',
+            skinHeadUrl: state.skinHeadUrl || ''
+          }));
+        } catch {}
+        syncHeaderAuthButton();
       }
 
       const badgeChip = document.getElementById('profileBadgeChip');

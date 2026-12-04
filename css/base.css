@@ -175,12 +175,28 @@ h1, h2, h3, h4 {
 a {
   color: inherit;
   text-decoration: none;
+  touch-action: manipulation;
   transition: color var(--motion-fast) ease, opacity var(--motion-fast) ease;
 }
 
-button, input, textarea, select {
+button, input, textarea, select, label, [role="tab"], [role="button"] {
   font-family: var(--font-sans);
   color-scheme: dark;
+  touch-action: manipulation;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  a:active,
+  button:active,
+  .btn:active,
+  .profile-btn:active,
+  .pill-tab:active,
+  .deck-switch-btn:active,
+  .mobile-drawer-link:active,
+  .mobile-drawer-social:active,
+  .search-result-item:active {
+    transition-duration: 60ms;
+  }
 }
 
 button {

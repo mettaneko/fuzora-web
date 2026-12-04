@@ -132,16 +132,28 @@
           </form>
         </div>
 
-        <div class="profile-card profile-card--wide" id="pending2faCard" hidden style="border-color:rgba(253,243,227,0.35);">
+        <div class="profile-card profile-card--wide pending-2fa-card" id="pending2faCard" hidden style="border-color:rgba(253,243,227,0.35);">
           <div class="profile-card-head">
             <div>
               <h2 class="profile-card-title" style="color:var(--pastel-warn);">Запрос на вход в игру (2FA)</h2>
               <p class="profile-card-sub" id="pending2faDesc">Кто-то пытается зайти под вашим ником с нового IP.</p>
             </div>
-            <div style="display:flex;gap:0.65rem;flex-wrap:wrap;">
+            <div class="pending-2fa-actions">
               <button type="button" class="profile-btn" id="allow2faBtn" style="background:var(--pastel-mint);color:#010101;border-color:transparent;">Разрешить вход</button>
               <button type="button" class="profile-btn" id="deny2faBtn" style="background:var(--pastel-rose);color:#010101;border-color:transparent;">Отклонить</button>
             </div>
+          </div>
+          <div class="pending-2fa-options">
+            <div class="pending-2fa-ttl-wrap" id="pending2faTtlGroup">
+              <span class="pending-2fa-label">Срок для этого IP:</span>
+              <button type="button" class="profile-btn profile-btn--xs" data-2fa-ttl="12">12ч</button>
+              <button type="button" class="profile-btn profile-btn--xs profile-btn--primary" data-2fa-ttl="24">24ч</button>
+              <button type="button" class="profile-btn profile-btn--xs" data-2fa-ttl="72">72ч</button>
+            </div>
+            <label class="pending-2fa-trust-check">
+              <input type="checkbox" id="pending2faTrustCheckbox">
+              <span>Доверенное устройство (постоянный IP без истечения)</span>
+            </label>
           </div>
         </div>
 
@@ -429,8 +441,8 @@
 
                 <div class="profile-toggle-row" id="preferred2faRow">
                   <div class="profile-toggle-info">
-                    <span class="profile-toggle-title">Канал подтверждения 2FA</span>
-                    <span class="profile-toggle-desc" id="preferred2faDesc">Выберите, куда отправлять запросы подтверждения входа.</span>
+                    <span class="profile-toggle-title">Каналы подтверждения 2FA</span>
+                    <span class="profile-toggle-desc" id="preferred2faDesc">Можно выбрать один или несколько каналов одновременно: Telegram, Discord и сайт.</span>
                   </div>
                   <div class="profile-toggle-actions" id="preferred2faGroup" style="display:flex;gap:0.4rem;flex-wrap:wrap;">
                     <button type="button" class="profile-btn" data-2fa-method="telegram">Telegram</button>
@@ -471,6 +483,19 @@
                     <a href="#" class="profile-btn profile-btn--primary" id="linkTelegramBtn" style="text-decoration:none;">Привязать Telegram</a>
                     <button type="button" class="profile-btn profile-btn--danger" id="unlinkTelegramBtn" hidden>Отвязать Telegram</button>
                   </div>
+                </div>
+              </div>
+
+              <div class="profile-security-section" id="trustedIpsSection">
+                <div class="profile-subblock-head">
+                  <div>
+                    <div class="profile-security-section-title">Активные и доверенные IP-адреса (2FA)</div>
+                    <span class="profile-toggle-desc">Временные IP автоматически истекают через 12–72 часа. Постоянные «Доверенные» IP не требуют повторного 2FA.</span>
+                  </div>
+                  <button type="button" class="profile-btn profile-btn--xs" id="refreshIpsBtn">Обновить список</button>
+                </div>
+                <div class="profile-ip-list" id="trustedIpsList">
+                  <div class="profile-ip-empty">Нет активных IP-адресов.</div>
                 </div>
               </div>
             </div>

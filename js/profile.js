@@ -395,7 +395,11 @@ export function initProfilePage() {
           }
         })
         .catch(() => {});
-      setInterval(() => {
+      const pingInterval = setInterval(() => {
+        if (!document.getElementById('profileApp')) {
+          clearInterval(pingInterval);
+          return;
+        }
         if (!getToken() || state.isPublicView) return;
         apiRequest('/api/profile/ping', { method: 'POST' })
           .then((res) => {
@@ -406,6 +410,29 @@ export function initProfilePage() {
           })
           .catch(() => {});
       }, 60000);
+
+      const pendingPollInterval = setInterval(() => {
+        if (!document.getElementById('profileApp')) {
+          clearInterval(pendingPollInterval);
+          return;
+        }
+        if (document.visibilityState !== 'visible' || !getToken() || state.isPublicView || state.demo) return;
+        apiRequest('/api/me')
+          .then((fresh) => {
+            const prevPending = JSON.stringify(state.pendingLogin || null);
+            const nextPending = JSON.stringify(fresh?.pendingLogin || null);
+            const prevIps = JSON.stringify(state.trustedIps || []);
+            const nextIps = JSON.stringify(fresh?.trustedIps || []);
+            if (prevPending !== nextPending || prevIps !== nextIps) {
+              state.pendingLogin = fresh?.pendingLogin || null;
+              if (Array.isArray(fresh?.trustedIps)) state.trustedIps = fresh.trustedIps;
+              ctx.render();
+            } else if (state.pendingLogin) {
+              securityApi.renderSecurity?.();
+            }
+          })
+          .catch(() => {});
+      }, 5000);
     } catch (err) {
       console.error('[fuzora:auth] /api/me error:', err?.status, err?.message);
       if (err?.status === 401) {

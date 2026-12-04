@@ -271,7 +271,9 @@ export function initProfilePage() {
       const gridEl = document.querySelector('.profile-grid');
       if (gridEl) gridEl.hidden = isNotFoundView || isPrivateView;
       const actionsEl = document.querySelector('.profile-banner-actions');
-      if (actionsEl) actionsEl.hidden = isNotFoundView;
+      if (actionsEl) actionsEl.hidden = isAnyPublicView;
+      document.querySelectorAll('[data-profile-tab="account"], [data-profile-tab="security"], [data-profile-tab="admin"]').forEach((b) => { if (isAnyPublicView) b.hidden = true; else if (b.dataset.profileTab !== 'admin') b.hidden = false; });
+      ['profileRefreshBtn', 'profileLogoutBtn'].forEach((id) => { const b = document.getElementById(id); if (b) b.hidden = isAnyPublicView; });
       const pill2fa = document.getElementById('profile2faPill');
       if (pill2fa) pill2fa.hidden = isNotFoundView;
       const pillApi = document.getElementById('profileApiPill');

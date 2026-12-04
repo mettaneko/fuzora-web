@@ -39,7 +39,9 @@ export function initProfilePage() {
   const viewedPlayer = (params.get('player') || params.get('user') || '').trim();
   const viewedUniqueId = (params.get('uniqueId') || params.get('unique_id') || '').trim();
   const myNick = (localStorage.getItem('fuzora_my_nick') || '').trim();
-  const isPublicView = Boolean((viewedPlayer || viewedUniqueId) && viewedPlayer.toLowerCase() !== myNick.toLowerCase());
+  // targetProfile определяется строго по URL; authUser (/api/me) — только для прав редактирования.
+  // Не сравниваем с кэшем fuzora_my_nick: он может быть устаревшим (смена аккаунта) и подмешивал чужой профиль.
+  const isPublicView = Boolean(viewedPlayer || viewedUniqueId);
   let state = createDefaultState();
   let activeCollection = 'mettaneko';
   let headerCardApi = { syncTabSlider: () => {} };
@@ -379,13 +381,21 @@ export function initProfilePage() {
 
   (async () => {
     console.log('[fuzora:auth] initProfilePage async: isPublicView=', isPublicView, 'viewedPlayer=', viewedPlayer, 'viewedUniqueId=', viewedUniqueId);
+    let viewOwn = false;
     if (isPublicView) {
       try {
         const urlParams = viewedUniqueId
           ? `uniqueId=${encodeURIComponent(viewedUniqueId)}`
           : `nickname=${encodeURIComponent(viewedPlayer)}`;
         const data = await apiRequest(`/api/profile/public?${urlParams}`);
-        state = { ...state, ...data, demo: false, isPublicView: true };
+        // authUser (/api/me) нужен только чтобы понять, свой ли это профиль (по uniqueId)
+        if (getToken() && data.uniqueId) {
+          try {
+            const me = await apiRequest('/api/me');
+            viewOwn = Boolean(me && !me.needsNick && me.uniqueId && String(me.uniqueId).toLowerCase() === String(data.uniqueId).toLowerCase());
+          } catch {}
+        }
+        if (!viewOwn) state = { ...state, ...data, demo: false, isPublicView: true };
         // Update URL to use uniqueId for stability
         if (data.uniqueId) {
           const newUrl = `${window.location.pathname}?uniqueId=${data.uniqueId}`;
@@ -401,8 +411,10 @@ export function initProfilePage() {
           state = { ...state, nickname: viewedPlayer || viewedUniqueId, notFound: true, demo: false, isPublicView: true };
         }
       }
-      ctx.render();
-      return;
+      if (!viewOwn) {
+        ctx.render();
+        return;
+      }
     }
     const tok = getToken();
     console.log('[fuzora:auth] initProfilePage async: token length=', tok?.length, 'token preview=', tok?.substring(0, 20));

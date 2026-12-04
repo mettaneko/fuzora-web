@@ -1257,6 +1257,36 @@
   margin-bottom: 0.2rem;
 }
 
+/* Channel button rows: keep buttons on one line, equal size, description shrinks */
+.profile-toggle-row .profile-toggle-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.profile-toggle-row .profile-toggle-actions {
+  flex: 0 0 auto;
+  flex-wrap: nowrap !important;
+  gap: 0.4rem;
+}
+
+#preferred2faGroup .profile-btn,
+#loginNotifyChannels .profile-btn {
+  min-width: 96px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .profile-toggle-row {
+    flex-wrap: wrap;
+  }
+  .profile-toggle-row .profile-toggle-info {
+    flex: 1 1 100%;
+  }
+  .profile-toggle-row .profile-toggle-actions {
+    flex-wrap: wrap !important;
+  }
+}
+
 /* Pending 2FA banner */
 .pending-2fa-card {
   display: flex;

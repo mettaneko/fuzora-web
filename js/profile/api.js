@@ -63,7 +63,6 @@ export function clearAllAuthStorage() {
   const keysToRemove = [
     TOKEN_KEY,
     DEMO_STATE_KEY,
-    'fuzora_my_id',
     'fuzora_my_nick',
     'fuzora_profile_cache',
     'fuzora_user',

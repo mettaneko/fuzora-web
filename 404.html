@@ -7,9 +7,9 @@
   <style>body{margin:0;background:#010101;color:#fff;font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:16px}</style>
   <script>
     (function(){
-      var p=location.pathname+location.search+location.hash;
+      var p=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash;
       var flag='__fuzora_nav='+encodeURIComponent(p);
-      if(p && p!=='/' && p!=='/404.html' && document.cookie.indexOf(flag)===-1){
+      if(p && p!=='/' && p!=='/404' && document.cookie.indexOf(flag)===-1){
         document.cookie=flag+';path=/;max-age=60';
         location.replace('/'+p.replace(/^\//,''));
       } else {

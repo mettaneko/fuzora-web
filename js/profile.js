@@ -384,9 +384,7 @@ export function initProfilePage() {
     let viewOwn = false;
     if (isPublicView) {
       try {
-        const urlParams = viewedUniqueId
-          ? `uniqueId=${encodeURIComponent(viewedUniqueId)}`
-          : `nickname=${encodeURIComponent(viewedPlayer)}`;
+        const urlParams = [viewedUniqueId && `uniqueId=${encodeURIComponent(viewedUniqueId)}`, viewedPlayer && `nickname=${encodeURIComponent(viewedPlayer)}`].filter(Boolean).join('&');
         const data = await apiRequest(`/api/profile/public?${urlParams}`);
         // authUser (/api/me) нужен только чтобы понять, свой ли это профиль (по uniqueId)
         if (getToken() && data.uniqueId) {
@@ -398,7 +396,7 @@ export function initProfilePage() {
         if (!viewOwn) state = { ...state, ...data, demo: false, isPublicView: true };
         // Update URL to use uniqueId for stability
         if (data.uniqueId) {
-          const newUrl = `${window.location.pathname}?uniqueId=${data.uniqueId}`;
+          const newUrl = `${window.location.pathname.replace(/\.html$/, '')}?uniqueId=${data.uniqueId}`;
           if (window.location.search !== newUrl.substring(newUrl.indexOf('?'))) {
             window.history.replaceState({}, '', newUrl);
           }
@@ -408,7 +406,7 @@ export function initProfilePage() {
         if (err.message === 'player_not_found' || err.status === 404) {
           state = { ...state, notFound: true, demo: false, isPublicView: true };
         } else {
-          state = { ...state, nickname: viewedPlayer || viewedUniqueId, notFound: true, demo: false, isPublicView: true };
+          state = { ...state, nickname: viewedPlayer || viewedUniqueId, notFound: false, demo: false, isPublicView: true };
         }
       }
       if (!viewOwn) {

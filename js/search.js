@@ -207,7 +207,7 @@ export function initGlobalSearch() {
     }
     tagsWrap.appendChild(tag);
     btn.append(left, tagsWrap);
-    btn.addEventListener('click', () => goTo(`profile.html?player=${encodeURIComponent(nick)}`));
+    btn.addEventListener('click', () => goTo(`/profile?player=${encodeURIComponent(nick)}`));
     return btn;
   }
 

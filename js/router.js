@@ -3,6 +3,14 @@ import { normalizeRoute, syncNavActiveAndSlider, closeMobileDrawer } from './nav
 const pageCache = new Map();
 let navToken = 0;
 
+// Чистим старые ссылки с .html в адресной строке (/profile.html?x=1 -> /profile?x=1)
+(function cleanHtmlSuffix() {
+  const p = window.location.pathname;
+  if (!/\.html$/.test(p)) return;
+  const clean = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  history.replaceState(history.state, '', (clean || '/') + window.location.search + window.location.hash);
+})();
+
 function getCacheKey(urlObj) {
   return normalizeRoute(urlObj.pathname);
 }

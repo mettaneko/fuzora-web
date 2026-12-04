@@ -2,7 +2,8 @@ import { positionSlider, ensureGlideHoverSlider } from './sliders.js';
 
 export function normalizeRoute(pathname) {
   let clean = (pathname || '/').split('?')[0].split('#')[0];
-  clean = clean.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+  clean = clean.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+  if (clean.length > 1) clean = clean.replace(/\/+$/, '');
   return clean === '' ? '/' : clean;
 }
 

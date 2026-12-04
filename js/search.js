@@ -2,17 +2,19 @@ import { el, loadJsonArray, sanitizeHexColor } from './sanitize.js';
 import { API_BASE, BADGE_CATALOG, applyNickStyle, createBadgeIcon } from './profile.js';
 import { navigateToUrl } from './router.js';
 
+const SEARCH_DEBOUNCE_MS = 280;
+
 const STATIC_SECTIONS = [
-  { title: 'Главная страница', sub: 'Основная информация и статус Fuzora', tag: 'Страница', url: '/', icon: 'assets/icons/globe.png' },
-  { title: 'Общие правила (1.1 - 1.4)', sub: 'Моды, никнеймы, запрет продажи и доксинга', tag: 'Правила', url: '/rules#section-general', icon: 'assets/icons/shield.png' },
-  { title: 'Правила общения (2.1 - 2.3)', sub: 'Чат, спам, флуд и общение с модерацией', tag: 'Правила', url: '/rules#section-chat', icon: 'assets/icons/shield.png' },
-  { title: 'Правила игры (3.1 - 3.5)', sub: 'Читы, грифинг, постройки и дюп', tag: 'Правила', url: '/rules#section-respect', icon: 'assets/icons/shield.png' },
-  { title: 'Ванильные изменения', sub: 'Кольчуга и кузнечные шаблоны на вики', tag: 'Вики', url: '/wiki#vanilla-changes', icon: 'assets/icons/library.png' },
-  { title: 'Новые крафты', sub: 'Броня, предметы и 7 видов шоколада', tag: 'Вики', url: '/wiki#new-crafts', icon: 'assets/icons/library.png' },
-  { title: 'Усиленные мобы', sub: 'Обновлённое здоровье мобов на сервере', tag: 'Вики', url: '/wiki#rebalanced-mobs', icon: 'assets/icons/library.png' },
-  { title: 'Модерация', sub: 'Связь с администрацией проекта', tag: 'Вики', url: '/wiki#moderator-contact', icon: 'assets/icons/library.png' },
-  { title: 'Авторизация', sub: 'Вход через Discord или бота', tag: 'Аккаунт', url: '/auth', icon: 'assets/icons/login.png' },
-  { title: 'Мой профиль', sub: 'Цвет ника, бейджики, скин и 2FA', tag: 'Аккаунт', url: '/profile', icon: 'assets/icons/login.png' }
+  { title: 'Главная страница', sub: 'Основная информация и статус Fuzora', tag: 'Страница', url: '/', icon: '/assets/icons/globe.png' },
+  { title: 'Общие правила (1.1 - 1.4)', sub: 'Моды, никнеймы, запрет продажи и доксинга', tag: 'Правила', url: '/rules#section-general', icon: '/assets/icons/shield.png' },
+  { title: 'Правила общения (2.1 - 2.3)', sub: 'Чат, спам, флуд и общение с модерацией', tag: 'Правила', url: '/rules#section-chat', icon: '/assets/icons/shield.png' },
+  { title: 'Правила игры (3.1 - 3.5)', sub: 'Читы, грифинг, постройки и дюп', tag: 'Правила', url: '/rules#section-respect', icon: '/assets/icons/shield.png' },
+  { title: 'Ванильные изменения', sub: 'Кольчуга и кузнечные шаблоны на вики', tag: 'Вики', url: '/wiki#vanilla-changes', icon: '/assets/icons/library.png' },
+  { title: 'Новые крафты', sub: 'Броня, предметы и 7 видов шоколада', tag: 'Вики', url: '/wiki#new-crafts', icon: '/assets/icons/library.png' },
+  { title: 'Усиленные мобы', sub: 'Обновлённое здоровье мобов на сервере', tag: 'Вики', url: '/wiki#rebalanced-mobs', icon: '/assets/icons/library.png' },
+  { title: 'Модерация', sub: 'Связь с администрацией проекта', tag: 'Вики', url: '/wiki#moderator-contact', icon: '/assets/icons/library.png' },
+  { title: 'Авторизация', sub: 'Вход через Discord или Telegram', tag: 'Аккаунт', url: '/auth', icon: '/assets/icons/login.png' },
+  { title: 'Мой профиль', sub: 'Цвет ника, бейджики, скин и 2FA', tag: 'Аккаунт', url: '/profile', icon: '/assets/icons/login.png' }
 ];
 
 let wikiSearchItemsCache = null;
@@ -20,9 +22,9 @@ let wikiSearchItemsCache = null;
 async function getWikiItems() {
   if (wikiSearchItemsCache) return wikiSearchItemsCache;
   const [vanilla, crafts, mobs] = await Promise.all([
-    loadJsonArray('data/vanilla.json'),
-    loadJsonArray('data/crafts.json'),
-    loadJsonArray('data/mobs.json')
+    loadJsonArray('/data/vanilla.json'),
+    loadJsonArray('/data/crafts.json'),
+    loadJsonArray('/data/mobs.json')
   ]);
 
   const mapped = [
@@ -32,7 +34,7 @@ async function getWikiItems() {
       tag: 'Ванила',
       color: v.color,
       url: '/wiki#vanilla-changes',
-      icon: 'assets/icons/puzzle.png'
+      icon: '/assets/icons/puzzle.png'
     })),
     ...crafts.map((c) => ({
       title: c.title || '',
@@ -40,7 +42,7 @@ async function getWikiItems() {
       tag: 'Крафт',
       color: c.color,
       url: '/wiki#new-crafts',
-      icon: 'assets/icons/puzzle.png'
+      icon: '/assets/icons/puzzle.png'
     })),
     ...mobs.map((m) => ({
       title: m.name || '',
@@ -48,11 +50,18 @@ async function getWikiItems() {
       tag: 'Моб',
       color: m.color,
       url: '/wiki#rebalanced-mobs',
-      icon: 'assets/icons/library.png'
+      icon: '/assets/icons/library.png'
     }))
   ];
   wikiSearchItemsCache = mapped;
   return mapped;
+}
+
+function getCanonicalProfileUrl(player) {
+  const uid = String(player?.unique_id || player?.uniqueId || '').trim();
+  if (uid) return `/profile?id=${encodeURIComponent(uid)}`;
+  const nick = String(player?.username || player?.nickname || '').trim();
+  return nick ? `/profile?id=${encodeURIComponent(nick)}` : '/profile';
 }
 
 export function initGlobalSearch() {
@@ -69,7 +78,7 @@ export function initGlobalSearch() {
 
   const inputRow = el('div', 'search-modal-input-row');
   const iconImg = document.createElement('img');
-  iconImg.src = 'assets/icons/search.png';
+  iconImg.src = '/assets/icons/search.png';
   iconImg.alt = '';
   iconImg.className = 'i8';
   iconImg.width = 18;
@@ -77,7 +86,7 @@ export function initGlobalSearch() {
 
   const input = el('input', 'search-modal-input');
   input.type = 'search';
-  input.placeholder = 'Ник игрока, крафт, моб или раздел...';
+  input.placeholder = 'Ник игрока, UUID, крафт, моб или раздел...';
   input.setAttribute('autocomplete', 'off');
 
   const escBtn = el('button', 'search-modal-esc', 'ESC');
@@ -99,7 +108,11 @@ export function initGlobalSearch() {
     backdrop.setAttribute('aria-hidden', 'true');
     input.value = '';
     focusedIdx = -1;
-    if (playerAbort) playerAbort.abort();
+    clearTimeout(playerTimer);
+    if (playerAbort) {
+      playerAbort.abort();
+      playerAbort = null;
+    }
   }
 
   function openSearch() {
@@ -143,7 +156,8 @@ export function initGlobalSearch() {
   }
 
   function makePlayerRow(player, opts = {}) {
-    const nick = String(player.nickname || '').trim();
+    const nick = String(player.username || player.nickname || '').trim();
+    const uid = String(player.unique_id || player.uniqueId || '').trim();
     const btn = el('button', 'search-result-item');
     btn.type = 'button';
 
@@ -186,18 +200,23 @@ export function initGlobalSearch() {
     }
 
     left.append(avatar, textCol);
+
     const tagsWrap = el('div', 'search-result-tags');
     tagsWrap.style.display = 'inline-flex';
     tagsWrap.style.alignItems = 'center';
     tagsWrap.style.gap = '0.4rem';
-    const myNick = (localStorage.getItem('fuzora_my_nick') || '').toLowerCase();
-    if (myNick && player.nickname && player.nickname.toLowerCase() === myNick) {
+
+    const myId = (localStorage.getItem('fuzora_my_id') || '').trim().toLowerCase();
+    const myNick = (localStorage.getItem('fuzora_my_nick') || '').trim().toLowerCase();
+    const isSelf = (myId && uid && uid.toLowerCase() === myId) || (!myId && myNick && nick.toLowerCase() === myNick);
+    if (isSelf) {
       const selfTag = el('span', 'search-result-tag', 'Это — Вы!');
       selfTag.style.color = '#e3e8fd';
       selfTag.style.borderColor = 'rgba(227,232,253,0.35)';
       selfTag.style.background = 'rgba(227,232,253,0.12)';
       tagsWrap.appendChild(selfTag);
     }
+
     const tag = el('span', 'search-result-tag', player.role || 'Игрок');
     const rHex = sanitizeHexColor(player.roleColor);
     if (rHex) {
@@ -207,7 +226,8 @@ export function initGlobalSearch() {
     }
     tagsWrap.appendChild(tag);
     btn.append(left, tagsWrap);
-    btn.addEventListener('click', () => goTo(`/profile?player=${encodeURIComponent(nick)}`));
+
+    btn.addEventListener('click', () => goTo(getCanonicalProfileUrl(player)));
     return btn;
   }
 
@@ -216,26 +236,28 @@ export function initGlobalSearch() {
     const wikiItems = await getWikiItems();
     const frag = document.createDocumentFragment();
 
-    const playersList = Array.isArray(apiData)
-      ? [...apiData]
-      : (Array.isArray(apiData?.players) ? [...apiData.players] : []);
-    const seenNicks = new Set(playersList.map((p) => String(p.nickname || '').trim().toLowerCase()).filter(Boolean));
+    const playersList = Array.isArray(apiData?.players) ? apiData.players : [];
+    const seenIds = new Set(
+      playersList
+        .map((p) => String(p.unique_id || p.uniqueId || p.username || p.nickname || '').trim().toLowerCase())
+        .filter(Boolean)
+    );
     const maybeList = Array.isArray(apiData?.maybePlayers)
       ? apiData.maybePlayers.filter((p) => {
-          const k = String(p.nickname || '').trim().toLowerCase();
-          if (!k || seenNicks.has(k)) return false;
-          seenNicks.add(k);
+          const k = String(p.unique_id || p.uniqueId || p.username || p.nickname || '').trim().toLowerCase();
+          if (!k || seenIds.has(k)) return false;
+          seenIds.add(k);
           return true;
         })
       : [];
 
     if (playersList.length) {
       frag.appendChild(el('div', 'search-group-label', 'Игроки'));
-      playersList.slice(0, 5).forEach((p) => frag.appendChild(makePlayerRow(p)));
+      playersList.slice(0, 6).forEach((p) => frag.appendChild(makePlayerRow(p)));
     }
 
     if (maybeList.length) {
-      frag.appendChild(el('div', 'search-group-label', 'Возможно, это...'));
+      frag.appendChild(el('div', 'search-group-label', 'Ранее известны как...'));
       maybeList.slice(0, 5).forEach((p) => frag.appendChild(makePlayerRow(p, { isHistoryMatch: true })));
     }
 
@@ -259,7 +281,7 @@ export function initGlobalSearch() {
     }
 
     if (!frag.childElementCount) {
-      frag.appendChild(el('div', 'search-empty', 'Ничего не найдено. Введите ник игрока (3-16 символов), крафт, моба или раздел.'));
+      frag.appendChild(el('div', 'search-empty', 'Ничего не найдено. Введите ник игрока, UUID, крафт, моба или раздел.'));
     }
 
     resultsEl.replaceChildren(frag);
@@ -271,7 +293,10 @@ export function initGlobalSearch() {
     renderResults(val, null);
 
     clearTimeout(playerTimer);
-    if (playerAbort) playerAbort.abort();
+    if (playerAbort) {
+      playerAbort.abort();
+      playerAbort = null;
+    }
 
     const clean = val.trim();
     if (clean.length < 2) return;
@@ -279,19 +304,19 @@ export function initGlobalSearch() {
     playerTimer = setTimeout(async () => {
       playerAbort = new AbortController();
       try {
-        const res = await fetch(`${API_BASE}/api/players/search?q=${encodeURIComponent(clean)}&_=${Date.now()}`, {
+        const res = await fetch(`${API_BASE}/api/players/search?q=${encodeURIComponent(clean)}`, {
           signal: playerAbort.signal,
           cache: 'no-store'
         });
         if (!res.ok) return;
         const data = await res.json();
-        const players = Array.isArray(data) ? data : (Array.isArray(data.players) ? data.players : []);
-        const maybePlayers = Array.isArray(data.maybePlayers) ? data.maybePlayers : [];
+        const players = Array.isArray(data?.players) ? data.players : [];
+        const maybePlayers = Array.isArray(data?.maybePlayers) ? data.maybePlayers : [];
         if (input.value.trim() === clean) {
           renderResults(clean, { players, maybePlayers });
         }
       } catch (_) {}
-    }, 220);
+    }, SEARCH_DEBOUNCE_MS);
   });
 
   input.addEventListener('keydown', (e) => {

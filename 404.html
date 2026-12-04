@@ -6,15 +6,42 @@
   <title>Fuzora</title>
   <style>body{margin:0;background:#010101;color:#fff;font-family:-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:16px}</style>
   <script>
-    (function(){
-      var p=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash;
-      var flag='__fuzora_nav='+encodeURIComponent(p);
-      if(p && p!=='/' && p!=='/404' && document.cookie.indexOf(flag)===-1){
-        document.cookie=flag+';path=/;max-age=60';
-        location.replace('/'+p.replace(/^\//,''));
-      } else {
-        location.replace('/');
+    (function () {
+      var rawPath = location.pathname || '/';
+      var search = location.search || '';
+      var hash = location.hash || '';
+
+      // 1. Убираем /index.html, .html и лишние хвостовые слеши
+      var cleanPath = rawPath
+        .replace(/\/index\.html$/i, '/')
+        .replace(/\.html$/i, '')
+        .replace(/\/+$/, '') || '/';
+
+      // 2. Поддержка коротких ссылок вида /profile/<id_or_nick> -> /profile?id=<id_or_nick>
+      var profileMatch = cleanPath.match(/^\/profile\/([^/]+)$/i);
+      if (profileMatch) {
+        var ident = decodeURIComponent(profileMatch[1]);
+        var params = new URLSearchParams(search);
+        if (!params.get('id')) params.set('id', ident);
+        location.replace('/profile?' + params.toString() + hash);
+        return;
       }
+
+      // 3. Известные чистые маршруты GitHub Pages с сохранением query-параметров и hash
+      var knownRoutes = { '/': true, '/profile': true, '/wiki': true, '/rules': true, '/auth': true };
+      var target = cleanPath + search + hash;
+      var guardKey = '__fuzora_404_guard';
+      var lastTried = '';
+      try { lastTried = sessionStorage.getItem(guardKey) || ''; } catch (_) {}
+
+      if (knownRoutes[cleanPath] && lastTried !== target) {
+        try { sessionStorage.setItem(guardKey, target); } catch (_) {}
+        location.replace(target);
+        return;
+      }
+
+      try { sessionStorage.removeItem(guardKey); } catch (_) {}
+      location.replace('/');
     })();
   </script>
 </head>

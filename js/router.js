@@ -3,12 +3,21 @@ import { normalizeRoute, syncNavActiveAndSlider, closeMobileDrawer } from './nav
 const pageCache = new Map();
 let navToken = 0;
 
-// Чистим старые ссылки с .html в адресной строке (/profile.html?x=1 -> /profile?x=1)
-(function cleanHtmlSuffix() {
-  const p = window.location.pathname;
-  if (!/\.html$/.test(p)) return;
-  const clean = p.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
-  history.replaceState(history.state, '', (clean || '/') + window.location.search + window.location.hash);
+function stripHtmlFromPathname(pathname) {
+  let clean = (pathname || '/')
+    .replace(/\/index\.html$/i, '/')
+    .replace(/\.html$/i, '');
+  if (clean.length > 1) clean = clean.replace(/\/+$/, '');
+  return clean || '/';
+}
+
+// Чистим старые ссылки с .html или лишним слешем в адресной строке (/profile.html?id=1 -> /profile?id=1)
+(function cleanInitialUrl() {
+  const cleanPath = stripHtmlFromPathname(window.location.pathname);
+  if (cleanPath !== window.location.pathname) {
+    history.replaceState(history.state, '', cleanPath + window.location.search + window.location.hash);
+  }
+  try { sessionStorage.removeItem('__fuzora_404_guard'); } catch (_) {}
 })();
 
 function getCacheKey(urlObj) {
@@ -19,10 +28,11 @@ async function fetchPageDoc(urlObj) {
   const key = getCacheKey(urlObj);
   if (pageCache.has(key)) return pageCache.get(key);
 
-  const candidates = [urlObj.pathname];
-  if (!urlObj.pathname.endsWith('.html') && urlObj.pathname !== '/') {
-    candidates.push(urlObj.pathname.replace(/\/$/, '') + '.html');
-  } else if (urlObj.pathname === '/') {
+  const cleanPath = stripHtmlFromPathname(urlObj.pathname);
+  const candidates = [cleanPath];
+  if (cleanPath !== '/') {
+    candidates.push(`${cleanPath}.html`);
+  } else {
     candidates.push('/index.html');
   }
 
@@ -55,6 +65,8 @@ let pjaxNavigateFn = null;
 
 export function navigateToUrl(rawUrl) {
   const urlObj = new URL(rawUrl, window.location.href);
+  urlObj.pathname = stripHtmlFromPathname(urlObj.pathname);
+
   if (pjaxNavigateFn && urlObj.origin === window.location.origin) {
     const sameDoc =
       getCacheKey(urlObj) === getCacheKey(window.location) &&
@@ -86,6 +98,7 @@ export function initPjaxRouter({ onBeforeSwap, onAfterSwap }) {
     const link = e.target.closest('a[data-pjax]');
     if (!link) return;
     const urlObj = new URL(link.href, window.location.origin);
+    urlObj.pathname = stripHtmlFromPathname(urlObj.pathname);
     if (urlObj.origin !== window.location.origin) return;
     if (getCacheKey(urlObj) === getCacheKey(window.location)) return;
     fetchPageDoc(urlObj).catch(() => {});
@@ -102,6 +115,7 @@ export function initPjaxRouter({ onBeforeSwap, onAfterSwap }) {
     if (!link || link.target === '_blank') return;
 
     const urlObj = new URL(link.href, window.location.origin);
+    urlObj.pathname = stripHtmlFromPathname(urlObj.pathname);
     if (urlObj.origin !== window.location.origin) return;
 
     const targetRoute = getCacheKey(urlObj);
@@ -110,10 +124,10 @@ export function initPjaxRouter({ onBeforeSwap, onAfterSwap }) {
     if (targetRoute === currentRoute && urlObj.search === window.location.search) {
       e.preventDefault();
       if (urlObj.hash) {
-        history.pushState({ url: urlObj.href }, '', urlObj.pathname + urlObj.hash);
+        history.pushState({ url: urlObj.href }, '', urlObj.pathname + urlObj.search + urlObj.hash);
         scrollToHashOrTop(urlObj.hash, true);
       } else {
-        history.pushState({ url: urlObj.href }, '', urlObj.pathname);
+        history.pushState({ url: urlObj.href }, '', urlObj.pathname + urlObj.search);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       syncNavActiveAndSlider(urlObj.pathname, true);
@@ -127,7 +141,9 @@ export function initPjaxRouter({ onBeforeSwap, onAfterSwap }) {
   });
 
   window.addEventListener('popstate', () => {
-    navigateSeamless(new URL(window.location.href), false);
+    const urlObj = new URL(window.location.href);
+    urlObj.pathname = stripHtmlFromPathname(urlObj.pathname);
+    navigateSeamless(urlObj, false);
   });
 
   pjaxNavigateFn = navigateSeamless;
@@ -161,7 +177,7 @@ export function initPjaxRouter({ onBeforeSwap, onAfterSwap }) {
         preload.as = 'font';
         preload.type = 'font/woff2';
         preload.crossOrigin = 'anonymous';
-        preload.href = 'fonts/minecraft.woff2';
+        preload.href = '/fonts/minecraft.woff2';
         document.head.appendChild(preload);
       }
 
@@ -173,7 +189,8 @@ export function initPjaxRouter({ onBeforeSwap, onAfterSwap }) {
       currentMain.replaceWith(nextMain);
 
       if (push) {
-        history.pushState({ url: urlObj.href }, '', urlObj.pathname + urlObj.search + urlObj.hash);
+        const cleanPath = stripHtmlFromPathname(urlObj.pathname);
+        history.pushState({ url: urlObj.href }, '', cleanPath + urlObj.search + urlObj.hash);
       }
       syncNavActiveAndSlider(urlObj.pathname, true);
       if (onAfterSwap) onAfterSwap();

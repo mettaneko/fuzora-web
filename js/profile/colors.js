@@ -7,6 +7,7 @@ import {
   COLOR_PRESETS,
   createBadgeIcon,
   DEFAULT_ACCENT_COLOR,
+  isImageBadge,
   OWN_ACCENT_STORAGE_KEY
 } from './state.js';
 
@@ -41,11 +42,35 @@ function hsvToHex(hh, ss, vv) {
   return `#${f(5)}${f(3)}${f(1)}`;
 }
 
+function isMobileColorPickerDevice() {
+  if (typeof window === 'undefined') return false;
+  const coarsePointer = Boolean(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const hasTouch = ('ontouchstart' in window) || (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+  const narrowScreen = window.innerWidth <= 768;
+  return coarsePointer || (hasTouch && window.innerWidth <= 1024) || narrowScreen;
+}
+
 export function attachCustomColorPicker(inputEl, onPick, options = {}) {
   if (!inputEl) return;
   const clampAccent = Boolean(options.clampAccent);
 
+  const handleNativeColor = () => {
+    const raw = normalizeHex(inputEl.value, DEFAULT_ACCENT_COLOR);
+    const clean = clampAccent ? clampAccentLightness(raw, 60) : raw;
+    if (inputEl.value.toLowerCase() !== clean) {
+      inputEl.value = clean;
+    }
+    onPick(clean);
+  };
+
+  inputEl.addEventListener('input', handleNativeColor);
+  inputEl.addEventListener('change', handleNativeColor);
+
   inputEl.addEventListener('click', (e) => {
+    if (isMobileColorPickerDevice()) {
+      document.querySelectorAll('.fuzora-color-popover').forEach((n) => n.remove());
+      return;
+    }
     e.preventDefault();
     document.querySelectorAll('.fuzora-color-popover').forEach((n) => n.remove());
 
@@ -530,8 +555,8 @@ export function initColors(ctx) {
       chatBadge.replaceChildren();
       const badgeObj = state.activeBadge ? BADGE_CATALOG.find((item) => item.id === state.activeBadge) : null;
       if (badgeObj && badgeObj.id) {
-        chatBadge.appendChild(createBadgeIcon(badgeObj.icon, badgeObj.collection === 'mettaneko'));
-        chatBadge.style.color = b;
+        chatBadge.appendChild(createBadgeIcon(badgeObj.icon, isImageBadge(badgeObj)));
+        chatBadge.style.color = isImageBadge(badgeObj) ? '#ffffff' : b;
       }
     }
 

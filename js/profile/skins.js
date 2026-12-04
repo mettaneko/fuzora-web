@@ -188,7 +188,9 @@ export function initSkins(ctx) {
         updateSkinCooldownUI();
       }
       window.dispatchEvent(new CustomEvent('fuzora:skin-updated', { detail: updated || state }));
-      if (updated?.rconWarning) {
+      if (updated?.savedOffline) {
+        showToast('Скин сохранён! Он автоматически применится при входе на сервер.');
+      } else if (updated?.rconWarning) {
         showToast(updated.rconWarning);
       } else {
         showToast('Скин сохранён и отправлен на сервер!');

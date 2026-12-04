@@ -1,6 +1,6 @@
 import { el } from '../sanitize.js';
 import { apiRequest, showToast } from './api.js';
-import { BADGE_CATALOG, createBadgeIcon } from './state.js';
+import { BADGE_CATALOG, createBadgeIcon, isImageBadge } from './state.js';
 import { ensureGlideHoverSlider, observeSlider, positionSlider } from '../sliders.js';
 
 export function initBadges(ctx) {
@@ -30,7 +30,7 @@ export function initBadges(ctx) {
   });
 
   function getCatalog() {
-    const removedIds = new Set(['mtn_5', 'mtn_6', 'mtn_7', 'metta5', 'metta6', 'metta7']);
+    const removedIds = new Set(['mtn_5', 'mtn_6', 'mtn_7', 'metta5', 'metta6', 'metta7', 'niko_1', 'niko_2', 'niko_3', 'niko_4']);
     const state = ctx.getState();
     const serverCatalog = Array.isArray(state.badgeCatalog) ? state.badgeCatalog : [];
     const byId = new Map();
@@ -95,9 +95,9 @@ export function initBadges(ctx) {
 
       const top = el('div', 'badge-item-top');
       const symWrap = el('span', 'badge-symbol');
-      const isMtn = (badge.collection || '') === 'mettaneko';
-      symWrap.style.color = isMtn ? '#ffffff' : badge.color;
-      symWrap.appendChild(createBadgeIcon(badge.icon, isMtn));
+      const isImg = isImageBadge(badge);
+      symWrap.style.color = isImg ? '#ffffff' : badge.color;
+      symWrap.appendChild(createBadgeIcon(badge.icon, isImg));
       top.appendChild(symWrap);
       top.appendChild(el('span', 'badge-state', selected ? 'Выбран' : unlocked ? 'Доступен' : 'Закрыт'));
 

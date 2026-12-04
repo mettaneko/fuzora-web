@@ -1,5 +1,5 @@
 import { el, loadJsonArray, sanitizeHexColor } from './sanitize.js';
-import { API_BASE, BADGE_CATALOG, applyNickStyle, createBadgeIcon } from './profile.js';
+import { API_BASE, BADGE_CATALOG, applyNickStyle, createBadgeIcon, isImageBadge } from './profile.js';
 import { navigateToUrl } from './router.js';
 import { closeMobileDrawer } from './navigation.js';
 
@@ -179,9 +179,9 @@ export function initGlobalSearch() {
       sub.style.display = 'inline-flex';
       sub.style.alignItems = 'center';
       sub.style.gap = '0.3rem';
-      const isMtn = (badgeObj.collection || '') === 'mettaneko';
-      const glyph = createBadgeIcon(badgeObj.icon, isMtn);
-      glyph.style.color = isMtn ? '#ffffff' : badgeObj.color;
+      const isImg = isImageBadge(badgeObj);
+      const glyph = createBadgeIcon(badgeObj.icon, isImg);
+      glyph.style.color = isImg ? '#ffffff' : badgeObj.color;
       glyph.style.setProperty('--badge-icon-size', '14px');
       sub.append(glyph, document.createTextNode(badgeObj.name));
       textCol.appendChild(sub);

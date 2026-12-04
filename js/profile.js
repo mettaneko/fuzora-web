@@ -1,5 +1,5 @@
 import { API_BASE, DEMO_STATE_KEY, apiRequest, getToken, setToken, TOKEN_KEY, showToast } from './profile/api.js';
-import { BADGE_CATALOG, OWN_ACCENT_STORAGE_KEY, createBadgeIcon, createDefaultState } from './profile/state.js';
+import { BADGE_CATALOG, OWN_ACCENT_STORAGE_KEY, createBadgeIcon, createDefaultState, isImageBadge } from './profile/state.js';
 import { initBadges } from './profile/badges.js';
 import { initColors } from './profile/colors.js';
 import { initSkins } from './profile/skins.js';
@@ -14,7 +14,7 @@ import {
   syncHeaderAuthButton
 } from './profile/header-card.js';
 
-export { API_BASE, BADGE_CATALOG, createBadgeIcon, applyNickStyle, syncHeaderAuthButton, initAuthPage, restoreOwnSiteAccent };
+export { API_BASE, BADGE_CATALOG, createBadgeIcon, isImageBadge, applyNickStyle, syncHeaderAuthButton, initAuthPage, restoreOwnSiteAccent };
 
 export function initProfilePage() {
   const root = document.getElementById('profileApp');
@@ -92,8 +92,8 @@ export function initProfilePage() {
         badgeChip.replaceChildren();
         if (badgeObj && badgeObj.id) {
           badgeChip.classList.remove('is-empty');
-          badgeChip.appendChild(createBadgeIcon(badgeObj.icon, badgeObj.collection === 'mettaneko'));
-          badgeChip.style.color = state.badgeColor || badgeObj.color || '#e3e8fd';
+          badgeChip.appendChild(createBadgeIcon(badgeObj.icon, isImageBadge(badgeObj)));
+          badgeChip.style.color = isImageBadge(badgeObj) ? '#ffffff' : (state.badgeColor || badgeObj.color || '#e3e8fd');
           badgeChip.title = badgeObj.name;
         } else {
           badgeChip.classList.add('is-empty');

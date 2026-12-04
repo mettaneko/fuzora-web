@@ -76,7 +76,8 @@ export function initAdmin(ctx) {
     Array.from(byId.values()).forEach((b) => {
       const opt = document.createElement('option');
       opt.value = b.id;
-      const col = b.collection === 'mettaneko' ? 'mettaneko' : 'Стандарт';
+      const colLabels = { mettaneko: 'mettaneko', wypher: 'Wypher', standard: 'Стандарт' };
+      const col = colLabels[b.collection] || b.collection || 'Стандарт';
       opt.textContent = `${b.name || b.id} (${col}${b.secret ? ', секретный' : ''})`;
       frag.appendChild(opt);
     });

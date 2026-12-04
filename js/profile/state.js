@@ -13,12 +13,25 @@ export const COLOR_PRESETS = [
   { name: 'Белый', hex: '#ffffff' }
 ];
 
+export const IMAGE_BADGE_COLLECTIONS = new Set(['mettaneko', 'wypher']);
+
+export function isImageBadge(badge) {
+  if (!badge) return false;
+  return IMAGE_BADGE_COLLECTIONS.has(badge.collection) || /\.png(\?|$)/i.test(String(badge.icon || ''));
+}
+
 export const BADGE_CATALOG = [
   { id: '', icon: '—', name: 'Без бейджа', desc: 'Чистый ник без значка', color: '#a3a3a3', collection: 'all' },
   { id: 'mtn_1', icon: 'assets/badges/mettaneko/1.png', name: 'Удивлённый Метта', desc: 'Коллекция mettaneko', color: '#e3e8fd', collection: 'mettaneko' },
   { id: 'mtn_2', icon: 'assets/badges/mettaneko/2.png', name: 'Душный Метта', desc: 'Коллекция mettaneko', color: '#e8fde3', collection: 'mettaneko' },
   { id: 'mtn_3', icon: 'assets/badges/mettaneko/3.png', name: 'Метта с Розочкой', desc: 'Коллекция mettaneko', color: '#fde3e8', collection: 'mettaneko' },
   { id: 'mtn_4', icon: 'assets/badges/mettaneko/4.png', name: 'ХлебоМетта', desc: 'Коллекция mettaneko', color: '#ffdf50', collection: 'mettaneko' },
+  { id: 'wypher_1', icon: 'assets/badges/wypher/1.png', name: 'Wypher #1', desc: 'Коллекция Wypher', color: '#b277ff', collection: 'wypher' },
+  { id: 'wypher_2', icon: 'assets/badges/wypher/2.png', name: 'Wypher #2', desc: 'Коллекция Wypher', color: '#8ab4ff', collection: 'wypher' },
+  { id: 'wypher_3', icon: 'assets/badges/wypher/3.png', name: 'Wypher #3', desc: 'Коллекция Wypher', color: '#7cf5d4', collection: 'wypher' },
+  { id: 'wypher_4', icon: 'assets/badges/wypher/4.png', name: 'Wypher #4', desc: 'Коллекция Wypher', color: '#ffd37c', collection: 'wypher' },
+  { id: 'wypher_5', icon: 'assets/badges/wypher/5.png', name: 'Wypher #5', desc: 'Коллекция Wypher', color: '#ff8fb8', collection: 'wypher' },
+  { id: 'wypher_6', icon: 'assets/badges/wypher/6.png', name: 'Wypher #6', desc: 'Коллекция Wypher', color: '#c4b5fd', collection: 'wypher' },
   { id: 'pioneer', icon: '✦', name: 'Первопроходец', desc: 'Участник запуска Fuzora', color: '#e3e8fd', collection: 'standard' },
   { id: 'star', icon: '★', name: 'Звезда', desc: 'Сияет в табе и чате', color: '#fdf3e3', collection: 'standard' },
   { id: 'frost', icon: '❄', name: 'Снежинка', desc: 'Холодное спокойствие', color: '#9ec6ff', collection: 'standard' },
